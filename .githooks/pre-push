@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+while read -r local_ref oid remote_ref old; do
+  case "$oid" in *[!0]*) ;; *) continue ;; esac
+  range="$oid"
+  if git cat-file -e "$old^{commit}" 2>/dev/null; then range="$old..$oid"; fi
+  .githooks/scan --log-opts="$range" </dev/null
+done

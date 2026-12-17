@@ -5,7 +5,8 @@ const entry=log.match(/<article class="release" data-version="([0-9]+\.[0-9]+\.[
 if(!entry||!entry[0].includes('<li')||!entry[0].match(/\d{4}-\d\d-\d\d/))throw Error('请先添加更新日志条目')
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex')
 const files=fs.readdirSync('.').filter(f=>/\.(html|jpg|txt|xml|cjs|sh|css|js)$/.test(f))
-for(const d of ['textures','locales']) for(const f of fs.readdirSync(d)) if(/\.(jpg|json)$/.test(f))files.push(d+'/'+f)
+files.push('README.md','AGENTS.md','.gitignore')
+for(const d of ['.githooks','textures','locales']) for(const f of fs.readdirSync(d)) if(d==='.githooks'||/\.(jpg|json)$/.test(f))files.push(d+'/'+f)
 const digest=sha(files.sort().map(f=>f+' '+sha(fs.readFileSync(f))).join('\n'))
 const name='revisions.json',history=fs.existsSync(name)?JSON.parse(fs.readFileSync(name)):[],last=history.at(-1)
 if(last?.digest===digest){console.log('Changelog OK',last.version);process.exit(0)}

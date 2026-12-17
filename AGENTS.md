@@ -1,2 +1,7 @@
 # GPURack3D
-每次修订均须在 changelog.html 顶部新增带唯一 data-version、日期和实际改动的 release 条目，保留历史。修订结束运行 node build-locales.cjs，再运行 node revision.cjs record，最后执行 ./deploy.sh check。预览与正式发布必须使用本目录的 deploy.sh。不得用原站脚本发布本站。
+
+- Keep the README in English. Update both homepage locale files when changing interface text.
+- Add a dated release entry with a unique data-version at the top of changelog.html for each revision. Preserve previous entries.
+- Run `node build-locales.cjs`, `node revision.cjs record`, then `./deploy.sh check`.
+- Use `node preview.cjs` for local testing. Keep deployment settings outside the repository.
+- Enable the hooks described in README.md. Never commit credentials, private hostnames or operational notes.

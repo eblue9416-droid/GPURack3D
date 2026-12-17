@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+bin="$(git rev-parse --git-common-dir)/tools/gitleaks"
+if [ ! -x "$bin" ]; then
+  bin=$(command -v gitleaks) || { echo "Install Gitleaks before committing or pushing." >&2; exit 1; }
+fi
+exec "$bin" git --redact --no-banner "$@"

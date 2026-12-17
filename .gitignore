@@ -10,3 +10,27 @@ node_modules/
 textures/compute_front.jpg
 textures/power_front.jpg
 textures/switch_front.jpg
+
+# Local credentials, deployment overrides and private notes
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+.ssh/
+.aws/
+.secrets/
+*.local
+*.local.*
+*.tfstate*
+*.tfvars
+*service-account*.json
+credentials.json
+wrangler.toml
+wrangler.json*
+private/
+ops/
+deploy-*.sh
+*.bak

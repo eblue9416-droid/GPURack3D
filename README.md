@@ -50,3 +50,14 @@ Open the URL printed in the terminal. The 3D room requires WebGL 2 and an intern
 GPURack3D is an independent educational project and is not affiliated with NVIDIA. Telemetry is simulated and calculator results are estimates.
 
 [Homepage](https://gpurack3d.com/) · [Changelog](https://gpurack3d.com/changelog)
+
+## Contributor checks
+
+Install [Gitleaks](https://github.com/gitleaks/gitleaks) 8.30.1 or later. Enable the repository hooks once per clone after reviewing them. If you already use custom hooks, integrate the checks with your existing setup.
+
+```sh
+git config --local core.hooksPath .githooks
+./deploy.sh check
+```
+
+The hooks scan staged changes before a commit and outgoing commit history before a push. Local previews and package checks need no Cloudflare account. Publishing requires an explicit `CLOUDFLARE_PAGES_PROJECT` environment variable. Keep deployment settings and credentials outside this repository.
