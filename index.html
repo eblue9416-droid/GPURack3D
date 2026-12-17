@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>GPURack3D · GPU Data Centers and Tutorials</title>
+<link rel="canonical" href="https://gpurack3d.com/"><meta name="description" content="Explore GPU servers, racks and workstations. Tour the Rubin 3D lab and estimate power and memory requirements."><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#080d13;color:#eef4fa;font:15px/1.6 system-ui,sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input{font:inherit;border:1px solid #2b3643;background:#101821;color:inherit;padding:8px 16px;border-radius:8px}a:hover,button:hover{color:#7cebd7;border-color:#6bdac8}main,nav,footer{width:min(1200px,92%);margin:auto}nav,.row,.links,.tabs,footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap}nav,.row,footer{justify-content:space-between}header,footer{border-bottom:1px solid #202933}nav{height:76px}.logo{font:bold 23px system-ui;letter-spacing:-1px;display:flex;align-items:center}.logo:before{content:"";width:24px;height:23px;transform:skewY(-20deg);background:repeating-linear-gradient(#66edd3 0 5px,transparent 5px 9px);margin-right:10px}b,small,.active{color:#66edd3}.links{gap:34px;color:#bbc7d3}.hero{margin:30px 0 44px;position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 74% 55%,#18434b,transparent 48%),linear-gradient(120deg,#101d29,#0a111c);border:1px solid #283b49}.copy{padding:52px 5%;position:relative;width:56%}small,.mono{font:12px ui-monospace,monospace;letter-spacing:1.5px}h1{font-size:clamp(34px,4vw,58px);letter-spacing:-2px;line-height:1.15;margin:22px 0 14px}p,footer,.mono{color:#9dafc0}p{margin:0 0 24px}.stats{display:flex;gap:28px;margin-bottom:30px}.stats span{display:grid;color:#98aaba;font-size:13px}.stats strong{font:600 23px system-ui;color:white}.btn,.primary{display:inline-block;border-radius:8px;padding:12px 21px;font-weight:600}.primary,.on,.primary:hover{color:#061814;background:#69e7cf;border-color:#69e7cf}.primary:hover{background:#97f6e3}.art{position:absolute;right:0;width:55%;height:100%}h2{font-size:27px;margin:0}input{width:240px}.tabs{gap:8px;margin:20px 0}.tabs button{font-size:14px;padding:6px 16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card,article,dialog{background:#101821;border:1px solid #27313c;border-radius:14px;overflow:hidden;text-align:left;color:white}.card{padding:0;transition:.2s}.card:hover{transform:translateY(-3px)}.pic{height:165px;position:relative;background:radial-gradient(ellipse at bottom,var(--glow),#0e1620 76%)}.pic svg{width:100%;height:100%}.status{position:absolute;top:14px;left:16px;background:#0a111bd9;color:#aab7c7;border-radius:6px;padding:3px 10px;font-size:12px}.desc,article{padding:20px}.desc span{float:right}.desc strong{font-size:19px}.desc p{font-size:14px;margin:6px 0 0}section{margin-bottom:50px}h3{margin:10px 0}article a{color:#6be7d1}footer{border-top:1px solid #27313c;padding:28px 0}dialog{width:min(500px,92%);padding:30px;max-height:85vh;overflow:auto}dialog::backdrop{background:#000b}dialog button{float:right}summary{cursor:pointer;font-weight:bold}details[open] summary{margin-bottom:15px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}nav{height:auto;padding:16px 0}.links{gap:15px}.copy{width:65%}.art{right:-9%}.stats{gap:16px}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.links{width:100%;order:3;justify-content:space-between;font-size:14px}nav>.mono{display:none}.hero{margin:16px 0 30px}.copy{width:100%;padding:26px 6% 0}.art{position:static;height:245px;width:100%;display:block;order:2}.hero{display:flex;flex-direction:column}.stats{margin-bottom:20px}.stats strong{font-size:19px}.btn,.primary{padding:11px 13px}.tabs{gap:6px}.tabs button{padding:6px 10px}input{width:100%}.row{gap:12px}}
+
+.hero{background:#0f1923;margin-bottom:36px}.art{width:74%;background:url(aisle.jpg) center/cover;mask-image:linear-gradient(90deg,transparent,#000 68%)}.copy{background:linear-gradient(90deg,#0f1923 35%,transparent);width:64%;padding:50px 4%}.copy p{color:#c4d2dc}.copy h1{font-size:clamp(32px,4vw,55px)}.hero .primary{margin-right:10px}.btn{background:#101821b8;border:1px solid #718394}.row input{flex:1;max-width:280px}.tabs{margin:16px 0}.menu{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}select{background:#101821;color:white;border:1px solid #334050;border-radius:8px;padding:9px;font:inherit}.pic{height:145px}.card{position:relative}.pic svg{transform:scale(1.13)}.pic{overflow:hidden}.desc strong{font-size:18px}.desc p{font-size:13px}.card:hover{border-color:#66edd3}.pic.live{background:url(tray.jpg) center/cover}.route{display:flex;gap:12px;margin:14px 0}.route button{flex:1;padding:9px 4px;font-size:14px}.route .on{color:#08131b}dialog{width:min(660px,94vw);padding:24px}dialog h2{font-size:23px;margin:13px 0}dialog p{margin:12px 0 18px}dialog img{display:block;width:100%;aspect-ratio:2.2;object-fit:cover;border-radius:9px}dialog .pic{height:190px;border-radius:10px}dialog button{float:none}dialog .close{float:right;padding:4px 11px}.mono{font-size:12px}.route button:hover{color:inherit}.route .on:hover{color:#08131b}.hero small{font-weight:bold}#count{letter-spacing:0;font-size:13px}.menu label{color:#adbecd;font-size:14px}.menu input{accent-color:#66edd3;width:auto}.card span{color:#76dccc}
+@media(min-width:1080px){#cards{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){.hero{display:flex;flex-direction:column}.art{position:static;order:0;width:100%;height:190px;mask-image:linear-gradient(#000 60%,transparent)}.copy{padding:0 6% 26px;width:100%;margin-top:-14px}.copy h1{margin:14px 0}.copy .btn,.copy .primary{font-size:14px;padding:10px 12px}.menu{gap:7px}.menu select{font-size:13px}.row input{min-width:100%}dialog{padding:18px}.route{gap:5px}.route button{font-size:12px}.tabs button{font-size:13px}#cards .pic{height:160px}nav .links{font-size:13px}}
+
+
+.locale{position:relative;z-index:10}
+#languageButton{display:flex;align-items:center;gap:8px;padding:9px 10px;background:none;border:0;color:#c5d1de;font:500 14px system-ui}
+#languageButton:is(:hover,[aria-expanded=true]){background:#16212c;color:#fff}
+#languageButton[aria-expanded=true] .arrow{transform:rotate(180deg)}
+#languageList{position:absolute;inset-inline-end:0;top:calc(100% + 10px);min-width:200px;max-height:min(360px,65vh);overflow:auto;padding:7px;background:#111c26;border:1px solid #31424f;border-radius:13px;box-shadow:0 15px 40px #0009}
+#languageList button{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;background:none;border:0;color:#d8e3ed;font-size:14px;padding:10px 13px;white-space:nowrap}
+#languageList button:hover{background:#243441}
+#languageList [aria-pressed=true]{color:#73e6d0;background:#163335}
+#languageList [aria-pressed=true]:after{content:'✓'}
+.locale button:focus-visible{outline:2px solid #73e6d0;outline-offset:1px}
+nav>.mono{margin-inline-start:auto}
+nav .links{margin-inline-start:auto}
+@media(max-width:780px){.locale{margin-inline-start:auto}nav .links{margin:0}}
+@media(max-width:375px){#languageName{display:none}}
+nav{min-height:76px;height:auto;padding:12px 0}
+@media(max-width:1000px){nav .mono{display:none}.links{gap:16px}}
+@media(max-width:780px){nav .links{order:3;width:100%;justify-content:space-between;gap:6px;font-size:13px}.copy{width:100%}.route button{overflow-wrap:anywhere}}
+@media(max-width:480px){.stats{gap:12px}.stats span{font-size:12px}.copy .primary,.copy .btn{font-size:13px;padding:10px}.copy .primary{margin-right:5px}.menu{flex-wrap:wrap}.route button{font-size:11px}dialog .primary{padding:10px;font-size:14px}}
+</style>
+<header><nav><a class=logo href="#">GPURack<b>3D</b></a><div class=links><a class=active href="#">Home</a><a href="#labs">3D Labs</a><a href="#learn">Tutorials</a><a href="/specs">Compare</a><a href="#tools">Tools</a></div><a class=mono href="/changelog">Changelog ↗</a><div class="locale">
+<button id="languageButton" aria-expanded="false" aria-controls="languageList" aria-label="Language">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2.6 12h18.8"/></svg>
+<span id="languageName">English</span>
+<svg class="arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+<div id="languageList" role="group" hidden></div></div></nav></header>
+<main>
+<section class=hero><div class=art id=hero></div><div class=copy><small>●　3D DATA CENTER　 /　 POD–01</small><h1>DGX Rubin NVL8</h1><p>Walk the cold aisle, inspect a compute tray and check the monitoring wall.</p><div class=stats><span><strong>1,152</strong>GPUs</span><span><strong>144</strong>Compute nodes</span><span><strong>18</strong>Compute racks</span></div><button class=primary onclick="guide(0)">Guided tour →</button><a class=btn href="/rubin">Explore in 3D ↗</a></div></section>
+<section id=labs><div class=row><h2>Explore labs　<small id=count aria-live=polite></small></h2><input type=search placeholder="Search models, e.g. H200" aria-label="Search models" id=q></div><div class=tabs id=tabs></div><div class=menu><select id=arch aria-label="Architecture or family"><option value="">All architectures</option></select><label><input type=checkbox id=ready> Available now</label><button onclick="resetAll()">Reset filters</button></div><div class=grid id=cards></div></section>
+<section id=learn><h2>Hands-on tutorials</h2><p>Try these short exercises in the Rubin lab.</p><div class=grid>
+<article><small>01　/　HARDWARE</small><details><summary>How many GPUs are in the room?</summary>Find R01 in the cold aisle. Each rack has eight nodes with eight GPUs each. Two rows of nine racks give you 18 × 64 = 1,152 GPUs.<br><a href="/rubin">Enter the lab →</a></details></article>
+<article><small>02　/　NETWORKING</small><details><summary>Which ports carry compute traffic?</summary>Trace a high-speed port on a compute tray to its switch. Compare it with the management connection. Check the port labels and endpoints before relying on cable color.<br><a href="/specs">View port details →</a></details></article>
+<article><small>03　/　POWER</small><details><summary>How much power does the facility use?</summary>Select POD-01 and set PUE to 1.09. At an assumed 120 kW per rack, 18 racks draw 2.16 MW of IT power. Multiply by PUE for about 2.35 MW in total.<br><a href="/calculator">Open calculator →</a></details></article></div></section>
+<section id=tools><h2>Engineering tools</h2><br><div class=grid><a class=card href="/vram"><div class=desc><span>↗</span><strong>LLM memory estimator</strong><p>Estimate VRAM by model size, precision and context length.</p></div></a><a class=card href="/calculator"><div class=desc><span>↗</span><strong>Cluster power and cost</strong><p>Estimate rack count, power demand and monthly electricity costs.</p></div></a><a class=card href="/specs"><div class=desc><span>↗</span><strong>Compare hardware</strong><p>Compare Rubin, GB200 and H200 architectures.</p></div></a></div></section>
+<footer>GPURack3D · Independent educational project. Hardware illustrations are schematic.<a href="/about">About ↗</a></footer></main><dialog id=info><button class=close aria-label="Close" onclick="info.close()">×</button><div id=detail></div></dialog>
+<script>/* locales:start */const packs={"en":{"name":"English","strings":{"title":"GPURack3D · GPU Data Centers and Tutorials","nav.home":"Home","nav.labs":"3D Labs","nav.tutorials":"Tutorials","nav.compare":"Compare","nav.tools":"Tools","nav.news":"Changelog ↗","hero.label":"●　3D DATA CENTER　 /　 POD–01","hero.intro":"Walk the cold aisle, inspect a compute tray and check the monitoring wall.","hero.gpu":"GPUs","hero.nodes":"Compute nodes","hero.racks":"Compute racks","hero.tour":"Guided tour →","hero.enter":"Explore in 3D ↗","catalog.title":"Explore labs　","catalog.arch":"All architectures","catalog.available":" Available now","catalog.reset":"Reset filters","learn.title":"Hands-on tutorials","learn.intro":"Try these short exercises in the Rubin lab.","hardware.label":"01　/　HARDWARE","hardware.question":"How many GPUs are in the room?","hardware.answer":"Find R01 in the cold aisle. Each rack has eight nodes with eight GPUs each. Two rows of nine racks give you 18 × 64 = 1,152 GPUs.","hardware.link":"Enter the lab →","network.label":"02　/　NETWORKING","network.question":"Which ports carry compute traffic?","network.answer":"Trace a high-speed port on a compute tray to its switch. Compare it with the management connection. Check the port labels and endpoints before relying on cable color.","network.link":"View port details →","power.label":"03　/　POWER","power.question":"How much power does the facility use?","power.answer":"Select POD-01 and set PUE to 1.09. At an assumed 120 kW per rack, 18 racks draw 2.16 MW of IT power. Multiply by PUE for about 2.35 MW in total.","power.link":"Open calculator →","tools.title":"Engineering tools","memory.name":"LLM memory estimator","memory.desc":"Estimate VRAM by model size, precision and context length.","cost.name":"Cluster power and cost","cost.desc":"Estimate rack count, power demand and monthly electricity costs.","comparison.name":"Compare hardware","comparison.desc":"Compare Rubin, GB200 and H200 architectures.","footer.note":"GPURack3D · Independent educational project. Hardware illustrations are schematic.","footer.link":"About ↗","type.all":"All","type.cluster":"Clusters","type.server":"Servers","type.rack":"Rack systems","type.desktop":"Desktop labs","ascend":"Ascend","atlas":"Huawei Atlas 800T A2","config.lab":"18-rack lab","config.node":"8-GPU platform","config.rack":"72-GPU rack","config.spark":"Dual GB10 systems","config.single":"Single-GPU workstation","config.ai":"AI training server","aisle.title":"Cold aisle","tray.title":"Compute tray","wall.title":"Monitoring wall","rubin.info":"Count the racks on both sides of the aisle and inspect an eight-GPU tray.","b300.info":"Explore how eight GPUs communicate inside a node and how the compute network connects multiple nodes.","gb300.info":"Identify compute and switch trays and trace the connections between 36 Grace CPUs and 72 GPUs.","vera.info":"Explore the layout of Vera CPUs, Rubin GPUs and NVLink switch trays in this rack-scale system.","b200.info":"Identify the GPU baseboard, network adapters and power supplies in an eight-GPU node.","gb200.info":"Inspect the compute and switch trays at the front, then trace the power and cooling connections at the rear.","h200.info":"Follow the high-speed ports to the InfiniBand switch and distinguish the compute fabric from the management network.","h100.info":"Read a GPU topology diagram and compare NVLink inside a node with network links between nodes.","spark.info":"Check the link between two systems, then compare inference performance on one and two devices.","rtx.info":"Estimate memory for model weights and context, then explore single-GPU inference.","amd.info":"Identify eight OAM accelerators and inspect the device topology in ROCm.","atlas.info":"Identify the NPU training nodes and distinguish training links from management ports.","aisle.body":"Look down the two rows of nine compute racks. Find a rack label and count the repeating nodes inside.","tray.body":"Inspect the extended tray in R05. Eight GPUs per tray and eight trays per rack give 1,152 GPUs across 18 racks.","wall.body":"Compare power, temperature and utilization. The monitoring wall uses simulated data.","status.live":"● Available","status.planned":"Planned · Concept","empty":"No matching labs.","reset":"Show all","topic":"Planned topic","planned":"This lab is in development. Try the Rubin tour to learn the controls.","tryRubin":"Tour Rubin →","tour.title":"Guided tour","tour.start":"Enter 3D here →","tour.next":"Next","tour.done":"Finish","language":"Language","search":"Search models","example":"Search models, e.g. H200","architecture":"Architecture or family","close":"Close"}},"zh-CN":{"name":"简体中文","strings":{"title":"GPURack3D · GPU 机房与实战教程","nav.home":"首页","nav.labs":"3D 机房","nav.tutorials":"实战教程","nav.compare":"硬件对比","nav.tools":"工具箱","nav.news":"更新日志 ↗","hero.label":"●　3D 教学机房　 /　 POD–01","hero.intro":"从冷通道走到计算托盘，再到监控大屏查看集群负载。","hero.gpu":"GPU","hero.nodes":"计算节点","hero.racks":"计算机柜","hero.tour":"新手导览　→","hero.enter":"自由漫游 ↗","catalog.title":"算力场景库　","catalog.arch":"全部架构与系列","catalog.available":" 仅看可漫游","catalog.reset":"清除筛选","learn.title":"实战教程","learn.intro":"从现有 Rubin 场景开始，展开查看练习步骤。","hardware.label":"01　/　硬件","hardware.question":"如何从机柜数算出 GPU 数？","hardware.answer":"进入冷通道，找到 R01。按本场景每柜 8 个计算节点、每节点 8 张卡计算，单柜共 64 张。再按两排各 9 柜核对，合计 1,152 张。","hardware.link":"进入场景 →","network.label":"02　/　网络","network.question":"如何辨认计算网络和管理网络？","network.answer":"观察计算托盘的前面板，从高速光口沿线追踪到交换机，再对照管理口的连接。判断用途时以端口和对端设备为准，线缆颜色仅作辅助。","network.link":"查看接口说明 →","power.label":"03　/　供电","power.question":"如何估算整座机房的功耗？","power.answer":"在计算器选择 POD-01，设置 PUE 为 1.09。按每柜 120 kW 估算，18 柜 IT 负载为 2.16 MW，乘以 PUE 得到约 2.35 MW。这里使用场景假设值。","power.link":"打开计算器 →","tools.title":"工程工具箱","memory.name":"LLM 显存估算","memory.desc":"按模型参数、精度与上下文估算显存","cost.name":"集群功耗与成本","cost.desc":"估算机柜数量、用电量及月度电费","comparison.name":"硬件规格对比","comparison.desc":"Rubin、GB200 和 H200 架构对照","footer.note":"GPURack3D　·　独立教学项目，设备插图为示意图","footer.link":"关于项目 ↗","type.all":"全部","type.cluster":"机房集群","type.server":"服务器","type.rack":"整柜系统","type.desktop":"桌面实验室","ascend":"昇腾","atlas":"华为 Atlas 800T A2","config.lab":"18 柜教学场景","config.node":"8 GPU 计算平台","config.rack":"72 GPU 整柜","config.spark":"GB10 双机互联","config.single":"单卡工作站","config.ai":"AI 训练服务器","aisle.title":"冷通道","tray.title":"计算托盘","wall.title":"监控大屏","rubin.info":"计算冷通道两侧的机柜总数，查看单个八卡托盘如何组成集群。","b300.info":"先看单节点内的八张 GPU 如何互联，再看多节点如何通过计算网络扩展。","gb300.info":"在同一机柜中区分计算托盘和交换托盘，追踪 36 颗 Grace CPU 与 72 张 GPU 的连接。","vera.info":"查看 Vera CPU、Rubin GPU 与 NVLink 交换托盘的布局。与本站 NVL8 教学机房分开建模。","b200.info":"从一个八卡节点出发，辨认 GPU 底板、网卡和服务器供电模块。","gb200.info":"沿机柜正面辨认计算和交换托盘，再到背面查看供电与液冷管路。","h200.info":"从计算节点的高速网口追踪至 InfiniBand 交换机，区分管理和计算网络。","h100.info":"学习如何读懂 GPU 拓扑图，区分节点内 NVLink 和跨节点网络。","spark.info":"先检查两台设备的互联，再进行双机推理与单机性能对照。","rtx.info":"从模型权重和上下文长度估算显存，再看单卡推理的资源占用。","amd.info":"识别八个 OAM 加速模块，了解 ROCm 环境下的设备枚举与互联拓扑。","atlas.info":"辨认昇腾 NPU 训练节点与网络接口，了解训练网络与管理网络的分工。","aisle.body":"沿通道看两排计算机柜，每排 9 柜。先找到机柜编号，再看同一柜内重复排列的计算节点。","tray.body":"在 R05 观察抽出的计算托盘。按本场景每托盘 8 张 GPU、每柜 8 个托盘计算，18 柜共有 1,152 张 GPU。","wall.body":"对照大屏上的功耗、温度和利用率。这里的数值由场景模拟生成，用于理解指标之间的关系。","status.live":"● 可漫游","status.planned":"规划中 · 示意","empty":"没有符合条件的场景。","reset":"查看全部","topic":"计划讲解","planned":"该场景暂未开放。可先通过 Rubin 教学机房熟悉操作。","tryRubin":"体验 Rubin 导览 →","tour.title":"图解导览","tour.start":"从这站进入 3D →","tour.next":"下一站","tour.done":"完成","language":"语言","search":"搜索型号","example":"搜索型号，如 H200","architecture":"架构或系列","close":"关闭"}}};/* locales:end */
+let language='en'
+const text=k=>packs[language].strings[k]??packs.en.strings[k]??k
+const tr=k=>String(text(k)).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const labs=[
+['DGX Rubin NVL8','type.cluster','Rubin','config.lab','rubin.info','62e8d2',3,true],
+['HGX B300','type.server','Blackwell Ultra','config.node','b300.info','86afff',2],
+['GB300 NVL72','type.rack','Blackwell Ultra','config.rack','gb300.info','dab27c',1],
+['Vera Rubin NVL72','type.rack','Rubin','config.rack','vera.info','69d4ee',1],
+['HGX B200','type.server','Blackwell','config.node','b200.info','7aafff',2],
+['GB200 NVL72','type.rack','Blackwell','config.rack','gb200.info','eac180',1],
+['HGX H200','type.server','Hopper','config.node','h200.info','c8a6ff',2],
+['HGX H100','type.server','Hopper','config.node','h100.info','8acada',2],
+['DGX Spark','type.desktop','Grace Blackwell','config.spark','spark.info','e7b974',0],
+['GeForce RTX 5090','type.desktop','Blackwell','config.single','rtx.info','a4cf72',-1],
+['AMD Instinct MI300X','type.server','CDNA 3','config.node','amd.info','fb927d',2],
+['atlas','type.server','ascend','config.ai','atlas.info','e8a879',2]]
+function art(n,c,big=false){
+let color='#'+c,S='',l=(d,s,w=1)=>'<path d="'+d+'" fill="none" stroke="'+s+'" stroke-width="'+w+'"/>'
+for(let i=-720;i<900;i+=42)for(let d of [-1,1])S+=l('M'+i+' 0l'+d*900+' 450','#89caff12')
+function rack(x,y,w,h,k){
+let a=w*.56,b=w*.25
+S+='<g transform="translate('+x+' '+y+')"><path d="M0 0l'+a+' -'+b+' '+w+' '+b+' -'+a+' '+b+'Z" fill="#415160" stroke="#8299ae"/><g transform="skewY(14)"><rect width="'+w+'" height="'+h+'" fill="#060c13" stroke="#657686" stroke-width="3"/>'
+for(let j=0;j<k;j++){
+let t=h/k,z=j*t
+S+='<g transform="translate(4 '+(z+2)+')"><rect width="'+(w-8)+'" height="'+(t-4)+'" fill="'+(j%5?'#263543':'#506070')+'"/>'
+for(let u=9;u<w-24;u+=6)S+=l('M'+u+' 2v'+(t-8),'#070f18',3)
+S+=l('M'+(w-21)+' 4h8',color,2)+l('M3 3h3',color,2)+'</g>'
+}
+if(k>2)for(let i=0;i<5;i++)S+=l('M'+(w-11)+' '+(20+i*19)+' Q'+(w+7+i*2)+' '+(29+i*20)+' '+(w-6+i*2)+' '+(h*.65)+' T'+(w-20)+' '+(h-15-i*8),i%2?'#4494ff':color,1.4)
+S+='</g><g transform="translate('+w+' '+b+') skewY(-24)"><rect width="'+a+'" height="'+h+'" fill="#111e2a" stroke="#496070"/>'
+for(let j=5;j<a-3;j+=4)S+=l('M'+j+' 5v'+(h-10),'#243848',1.5)
+S+=l('M2 4v'+(h-8),color,2)+'</g></g>'
+}
+if(big){for(let i=0;i<4;i++)rack(312-i*64,62+i*30,104,240,14)
+S+=l('M347 147h100l35 -34h65 M266 308h155l28 28h96',color)+ '<g fill="'+color+'" font-family="monospace" font-size="12"><text x="467" y="104">NVL8</text><text x="451" y="328">POD–01</text><circle cx="347" cy="147" r="4"/><circle cx="266" cy="308" r="4"/></g>'
+}else if(n<0)rack(230,80,120,216,2);else if(n)for(let i=0;i<n;i++)rack(240+(n-1)*33-i*65,65+i*30,104,235,n===1?18:n===2?8:14)
+else{rack(300,125,135,73,1);rack(118,175,135,73,1)}
+return '<svg viewBox="0 0 600 450" width="100%" height="100%" aria-hidden="true">'+S+'</svg>'
+}
+
+const $=id=>document.getElementById(id)
+const types=['type.all',...new Set(labs.map(a=>a[1]))]
+let chosen=0
+for(const a of new Set(labs.map(a=>a[2])))$('arch').add(new Option(a,a))
+function thumb(a){return '<div class="pic '+(a[7]?'live':'')+'" style="--glow:#'+a[5]+'40">'+(a[7]?'':art(a[6],a[5]))+'<div class=status>'+(a[7]?'<b>'+tr('status.live')+'</b>':''+tr('status.planned')+'')+'</div></div>'}
+function show(){
+const hits=labs.filter(a=>(!chosen||types[chosen]===a[1])&&(!$('arch').value||$('arch').value===a[2])&&(!$('ready').checked||a[7])&&Object.values(packs).flatMap(p=>a.slice(0,4).map(x=>p.strings[x]??x)).join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()))
+$('count').textContent=hits.length+' / '+labs.length
+$('cards').innerHTML=hits.map(a=>'<button class=card onclick="openLab('+labs.indexOf(a)+')">'+thumb(a)+'<div class=desc><span>↗</span><strong>'+tr(a[0])+'</strong><p>'+tr(a[2])+' · '+tr(a[3])+'</p></div></button>').join('')||'<p>'+tr('empty')+' <button onclick="resetAll()">'+tr('reset')+'</button></p>'
+}
+function selectType(i){chosen=i;$('tabs').innerHTML=types.map((s,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'on':'')+'" onclick="selectType('+j+')">'+tr(s)+'</button>').join('');show()}
+function resetAll(){$('q').value=$('arch').value='';$('ready').checked=false;selectType(0)}
+function modal(html){$('detail').innerHTML=html;if(!$('info').open)$('info').showModal();$('info').scrollTop=0}
+function openLab(i){const a=labs[i];if(a[7])return guide(0)
+modal('<small>'+tr(a[1])+'　/　'+tr(a[2])+'</small><h2>'+tr(a[0])+'</h2>'+thumb(a)+'<h3>'+tr('topic')+' · '+tr(a[3])+'</h3><p>'+tr(a[4])+'</p><p>'+tr('planned')+'</p><button class=primary onclick="guide(0)">'+tr('tryRubin')+'</button>')}
+const stops=[
+['aisle','aisle.title','aisle.body'],
+['tray','tray.title','tray.body'],
+['wall','wall.title','wall.body']]
+function guide(i){let a=stops[i];modal('<small>POD–01　/　'+tr('tour.title')+'　0'+(i+1)+' ／ 03</small><h2>'+tr(a[1])+'</h2><img src="'+a[0]+'.jpg" alt="'+tr(a[1])+'"><div class=route>'+stops.map((b,j)=>'<button class="'+(i===j?'on':'')+'" onclick="guide('+j+')">'+(j+1)+' '+tr(b[1])+'</button>').join('')+'</div><p>'+tr(a[2])+'</p><a class=primary href="/rubin?tour='+tr(a[0])+'">'+tr('tour.start')+'</a> '+(i<2?'<button onclick="guide('+(i+1)+')">'+tr('tour.next')+'</button>':'<button onclick="info.close()">'+tr('tour.done')+'</button>'))}
+$('q').oninput=$('arch').onchange=$('ready').onchange=show;
+
+const trigger=$('languageButton'),list=$('languageList')
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),labels=[]
+const staticKeys=new Map(Object.entries(packs.en.strings).map(([k,v])=>[v,k]))
+while(walker.nextNode()){
+ const n=walker.currentNode
+ if(staticKeys.has(n.data))labels.push([n,staticKeys.get(n.data)])
+}
+function toggleLanguage(open,focus=false){
+ list.hidden=!open
+ trigger.setAttribute('aria-expanded',String(open))
+ if(focus)(open?list.querySelector('[aria-pressed=true]'):trigger).focus({preventScroll:true})
+}
+function changeLang(code,save=true){
+ language=Object.hasOwn(packs,code)?code:'en'
+ const pack=packs[language]
+ document.documentElement.lang=language
+ document.documentElement.dir=pack.dir||'ltr'
+ document.title=text('title')
+ for(const [node,k] of labels)node.data=text(k)
+ $('languageName').textContent=pack.name
+ trigger.setAttribute('aria-label',text('language')+' · '+pack.name)
+ list.setAttribute('aria-label',text('language'))
+ for(const button of list.children)button.setAttribute('aria-pressed',String(button.lang===language))
+ $('q').placeholder=text('example')
+ $('q').setAttribute('aria-label',text('search'))
+ $('arch').setAttribute('aria-label',text('architecture'))
+ for(const opt of $('arch').options)if(opt.value)opt.textContent=text(opt.value)
+ document.querySelector('.close').setAttribute('aria-label',text('close'))
+ if(save)try{localStorage.setItem('gpu-lang',language)}catch{}
+ selectType(chosen)
+}
+for(const [code,pack] of Object.entries(packs)){
+ const btn=document.createElement('button')
+ btn.lang=code;btn.textContent=pack.name;btn.dir='auto'
+ btn.onclick=()=>{changeLang(code);toggleLanguage(false,true)}
+ list.append(btn)
+}
+trigger.onclick=()=>toggleLanguage(list.hidden,true)
+trigger.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();toggleLanguage(true,true)}}
+list.onkeydown=e=>{
+ const buttons=Array.from(list.children),i=buttons.indexOf(e.target),n=buttons.length
+ const next={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key]
+ if(Number.isInteger(next)){e.preventDefault();buttons[next].focus()}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden)toggleLanguage(false,true)})
+for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>{if(!trigger.parentElement.contains(e.target))toggleLanguage(false)})
+function restoreLang(){let code='en';try{code=localStorage.getItem('gpu-lang')||'en'}catch{}changeLang(code==='zh'?'zh-CN':code,false)}
+restoreLang()
+window.addEventListener('pageshow',e=>{if(e.persisted)restoreLang()})
+if(location.hash==='#guide')guide(0)
+</script></html>

@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+*.log
+*.zip
+*.mp4
+textures/compute_front.jpg
+textures/power_front.jpg
+textures/switch_front.jpg
