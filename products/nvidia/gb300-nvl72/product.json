@@ -1,0 +1,11 @@
+{
+  "name": "GB300 NVL72",
+  "type": "type.rack",
+  "architecture": "Blackwell Ultra",
+  "configuration": "config.rack",
+  "description": "gb300.info",
+  "color": "dab27c",
+  "illustration": 1,
+  "order": 3,
+  "status": "planned"
+}

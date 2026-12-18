@@ -1,0 +1,11 @@
+{
+  "name": "AMD Instinct MI300X",
+  "type": "type.server",
+  "architecture": "CDNA 3",
+  "configuration": "config.node",
+  "description": "amd.info",
+  "color": "fb927d",
+  "illustration": 2,
+  "order": 11,
+  "status": "planned"
+}

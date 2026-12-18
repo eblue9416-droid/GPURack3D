@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVIDIA Rubin NVL8 vs GB200 NVL72 vs H200 — AI Cluster Power, Cooling & Cost Calculator</title>
+  <meta name="description" content="Free interactive AI data center calculator: estimate rack count, MW power, direct liquid cooling (DLC) CDU units, 800G OSFP optics, and electricity vs cloud GPU rental cost for NVIDIA Rubin NVL8, Blackwell GB200 NVL72, and H200 clusters." />
+  <link rel="canonical" href="https://gpurack3d.com/calculator" />
+  <meta property="og:title" content="NVIDIA Rubin vs GB200 vs H200 — AI Cluster Power & Cost Calculator" />
+  <meta property="og:description" content="Calculate racks, MW power, liquid cooling CDUs, 800G OSFP transceivers, and OpEx for 64 to 10,000+ GPU AI SuperPOD clusters." />
+  <meta property="og:image" content="/og-preview.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AI Data Center GPU Cluster Power, Cooling & Cost Calculator",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Interactive engineering calculator for sizing NVIDIA DGX SuperPOD Rubin NVL8, GB200 NVL72, and H200 GPU clusters including MW facility power, PUE, DLC liquid cooling CDU requirements, 800G OSFP transceivers, and monthly OpEx."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much power does a 1,152-GPU NVIDIA DGX SuperPOD Rubin NVL8 cluster consume?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "An 18-rack DGX SuperPOD Rubin NVL8 pod (144 nodes, 1,152 Rubin GPUs) draws approximately 2.16 MW of nominal IT power (up to ~3.28 MW under peak stress) and requires ~2.35 MW of total facility power at a liquid-cooled PUE of 1.09, supported by two 1.5 MW direct liquid cooling (DLC) CDUs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many 800G OSFP transceivers are needed per DGX Rubin NVL8 node?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each DGX Rubin NVL8 compute tray uses 8 front-panel 800G OSFP ports for InfiniBand Quantum-X800 compute fabric plus 2 storage optical ports, totaling 80 optical ports per 8-node rack (1,440 node-side optical ports across an 18-rack SuperPOD, plus matching switch-side transceivers)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the PUE advantage of Direct Liquid Cooling (DLC) vs air cooling for AI clusters?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Direct-to-chip liquid cooling (DLC) captures 80–90% of rack heat at warm water temperatures (35–45°C), lowering data center PUE from 1.45–1.60 (traditional air cooling) down to 1.07–1.12 and cutting cooling electricity overhead by more than 65%."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>{{inline:style.css}}  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">⚡ <span>DGX SuperPOD</span> · 3D Digital Twin</a>
+    <nav>
+      <a href="/rubin">🧊 3D Data Center</a>
+      <a href="/calculator" class="active">🧮 Cluster Calculator</a>
+      <a href="/vram">💾 LLM VRAM Calc</a>
+      <a href="/specs">📊 Rubin vs GB200</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="badge">FREE INTERACTIVE INFRASTRUCTURE TOOL · 2026 REFERENCE DATA</div>
+      <h1>AI GPU Cluster Power, Liquid Cooling & Cost Calculator</h1>
+      <p class="sub">Size your NVIDIA <b>DGX Rubin NVL8</b>, <b>GB200 NVL72</b>, or <b>HGX H200</b> cluster in seconds. Estimate exact rack count, MW facility power (with DLC vs air PUE), 1.5 MW CDU units, 800G OSFP optical transceivers, and monthly electricity vs cloud GPU OpEx.</p>
+    </div>
+
+    <div class="grid">
+      <!-- Controls -->
+      <div class="panel">
+        <h2>Cluster Configuration</h2>
+        <div class="presets">
+          <button class="preset-btn" onclick="applyPreset('rubin', 1152)">POD-01 (1,152 Rubin)</button>
+          <button class="preset-btn" onclick="applyPreset('gb200', 576)">GB200 (576 GPUs)</button>
+          <button class="preset-btn" onclick="applyPreset('h200', 256)">H200 (256 GPUs)</button>
+          <button class="preset-btn" onclick="applyPreset('rubin', 4608)">4× SuperPOD (4,608)</button>
+        </div>
+
+        <div class="field">
+          <label>GPU Architecture Platform</label>
+          <select id="arch" onchange="calc()">
+            <option value="rubin">NVIDIA DGX Rubin NVL8 (64 GPUs / Rack · 120 kW · DLC)</option>
+            <option value="gb200">NVIDIA GB200 NVL72 (72 GPUs / Rack · 120 kW · DLC)</option>
+            <option value="h200">NVIDIA HGX H200 8-GPU (32 GPUs / Rack · 44 kW · Air/Hybrid)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Total GPU Count <b id="lbl-gpus">1,152 GPUs</b></label>
+          <input type="range" id="gpus" min="64" max="8192" step="64" value="1152" oninput="calc()" />
+        </div>
+
+        <div class="field">
+          <label>Cooling Architecture (PUE)</label>
+          <select id="pue" onchange="calc()">
+            <option value="1.09">Direct Liquid Cooling (DLC · PUE 1.09)</option>
+            <option value="1.18">Rear-Door Heat Exchanger (RDHx · PUE 1.18)</option>
+            <option value="1.48">Traditional Air Cooling (CRAC · PUE 1.48)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Electricity Rate ($/kWh) <b id="lbl-rate">$0.08 / kWh</b></label>
+          <input type="range" id="rate" min="0.04" max="0.22" step="0.01" value="0.08" oninput="calc()" />
+        </div>
+
+        <div class="field">
+          <label>Average Workload Utilization <b id="lbl-util">75%</b></label>
+          <input type="range" id="util" min="30" max="100" step="5" value="75" oninput="calc()" />
+        </div>
+      </div>
+
+      <!-- Live Results -->
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi gold">
+            <div class="k-lbl">Compute Racks Needed</div>
+            <div class="k-val" id="out-racks">18</div>
+            <div class="k-sub" id="out-nodes">144 Compute Nodes</div>
+          </div>
+          <div class="kpi accent">
+            <div class="k-lbl">Peak AI Compute</div>
+            <div class="k-val" id="out-flops">57.6 EF</div>
+            <div class="k-sub" id="out-hbm">331.8 TB Total HBM</div>
+          </div>
+          <div class="kpi cyan">
+            <div class="k-lbl">Total Facility Power</div>
+            <div class="k-val" id="out-mw">2.35 MW</div>
+            <div class="k-sub" id="out-itmw">IT Load: 2.16 MW (PUE 1.09)</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Liquid Cooling CDUs</div>
+            <div class="k-val" id="out-cdu">2 Units</div>
+            <div class="k-sub" id="out-flow">~2,900 LPM Chilled Flow</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">800G OSFP Optics</div>
+            <div class="k-val" id="out-osfp">2,880</div>
+            <div class="k-sub">Node + Spine/Leaf Ends</div>
+          </div>
+          <div class="kpi gold">
+            <div class="k-lbl">Est. Monthly Power Bill</div>
+            <div class="k-val" id="out-elec">$101,600</div>
+            <div class="k-sub" id="out-cloud">vs Cloud Rent: ~$2.4M/mo</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Architecture Breakdown & Sizing Notes</h2>
+          <p id="out-summary" style="font-size:14px;color:#cbd5e1;margin-bottom:14px;"></p>
+          <div class="cta-box">
+            <div>
+              <div style="font-weight:700;font-size:15px;color:#fff;">Walk Inside This Exact 18-Rack SuperPOD in 3D</div>
+              <div style="font-size:13px;color:#cbd5e1;">Inspect pixel-exact 800G OSFP transceivers, pull out an 8×Rubin GPU tray, or test H100/H200 cloud GPUs first ($5–$500 Runpod bonus).</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn-primary" href="/rubin">▶ Launch 3D Data Center</a>
+              <a class="btn-primary" style="background:linear-gradient(135deg,#0284c7,#1d4ed8);" href="https://runpod.io?ref=w2grkfjy" target="_blank" rel="noopener sponsored">⚡ Try Cloud GPUs ($5–$500 Bonus)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Quick Comparison: NVIDIA Rubin NVL8 vs GB200 NVL72 vs H200</h2>
+      <div class="panel" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>GPUs / Rack</th>
+              <th>Memory / GPU</th>
+              <th>Peak Sparse Compute / GPU</th>
+              <th>Rack IT Power</th>
+              <th>Interconnect Fabric</th>
+              <th>Cooling</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>DGX Rubin NVL8</b></td>
+              <td>64 (8× NVL8 trays)</td>
+              <td>288 GB HBM4</td>
+              <td>50 PFLOPS NVFP4</td>
+              <td>~120 kW nominal (up to 180 kW peak)</td>
+              <td>800G Quantum-X800 IB + NVLink 6</td>
+              <td>Direct Liquid Cooling (DLC)</td>
+            </tr>
+            <tr>
+              <td><b>GB200 NVL72</b></td>
+              <td>72 (18× compute trays)</td>
+              <td>192 GB HBM3e</td>
+              <td>20 PFLOPS FP4</td>
+              <td>~120 kW</td>
+              <td>800G Quantum-X800 / Spectrum-X + NVLink 5</td>
+              <td>Direct Liquid Cooling (DLC)</td>
+            </tr>
+            <tr>
+              <td><b>HGX H200 (Air)</b></td>
+              <td>32 (4× 8-GPU servers)</td>
+              <td>141 GB HBM3e</td>
+              <td>4 PFLOPS FP8</td>
+              <td>~44 kW</td>
+              <td>400G Quantum-2 InfiniBand + NVLink 4</td>
+              <td>Air / Rear-Door Heat Exchanger</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Frequently Asked Questions (AI Infrastructure Sizing)</h2>
+      <div class="faq-item">
+        <h3>How much power does a 1,152-GPU NVIDIA DGX SuperPOD Rubin NVL8 cluster consume?</h3>
+        <p>An 18-rack DGX SuperPOD Rubin NVL8 pod (144 nodes, 1,152 GPUs) draws roughly <b>2.16 MW</b> of nominal IT load (scaling up to ~3.28 MW during full synthetic stress). At a liquid-cooled PUE of 1.09, total facility power is approximately <b>2.35 MW</b>, paired with two 1.5 MW DLC Coolant Distribution Units (CDUs).</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why do 800G optical cables require large bend radii in hyperscale racks?</h3>
+        <p>High-density 800G OSFP fiber patch cords experience severe optical attenuation and micro-bending signal loss if kinked tighter than 30–45 mm. Modern SuperPOD racks route fiber straight out of the transceiver boot for ~30 mm before sweeping smoothly into vertical cable managers.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When does renting cloud GPUs beat building an on-prem cluster?</h3>
+        <p>For bursty training runs, fine-tuning, or workloads under 64 GPUs, renting on-demand cloud GPUs avoids multi-million-dollar CapEx, 480V substation upgrades, and 6–12 month liquid-cooling lead times. Dedicated on-prem SuperPODs typically pay back at sustained >65% utilization over 24–36 months.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2026 DGX SuperPOD 3D Digital Twin · Independent Educational Visualization & Sizing Tool (Not affiliated with NVIDIA Corp.)</div>
+    <div style="margin-top:8px;">
+      <a href="/rubin">3D Data Center</a>
+      <a href="/calculator">Cluster Calculator</a>
+      <a href="/specs">Architecture Specs</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </footer>
+
+  <script>{{inline:main.js}}  </script>
+</body>
+</html>

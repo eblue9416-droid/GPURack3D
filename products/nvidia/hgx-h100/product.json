@@ -1,0 +1,11 @@
+{
+  "name": "HGX H100",
+  "type": "type.server",
+  "architecture": "Hopper",
+  "configuration": "config.node",
+  "description": "h100.info",
+  "color": "8acada",
+  "illustration": 2,
+  "order": 8,
+  "status": "planned"
+}

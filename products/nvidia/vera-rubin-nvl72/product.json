@@ -1,0 +1,11 @@
+{
+  "name": "Vera Rubin NVL72",
+  "type": "type.rack",
+  "architecture": "Rubin",
+  "configuration": "config.rack",
+  "description": "vera.info",
+  "color": "69d4ee",
+  "illustration": 1,
+  "order": 4,
+  "status": "planned"
+}

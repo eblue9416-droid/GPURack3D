@@ -1,0 +1,1 @@
+setTimeout(()=>{const el=document.getElementById('loading3d');if(el&&!el.hidden)el.innerHTML='3D 尚未就绪，请检查 WebGL 与网络。<a style="color:#69e7cf" href="/#guide">查看图解导览</a>'},12000)

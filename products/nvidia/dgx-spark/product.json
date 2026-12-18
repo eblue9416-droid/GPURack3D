@@ -1,0 +1,11 @@
+{
+  "name": "DGX Spark",
+  "type": "type.desktop",
+  "architecture": "Grace Blackwell",
+  "configuration": "config.spark",
+  "description": "spark.info",
+  "color": "e7b974",
+  "illustration": 0,
+  "order": 9,
+  "status": "planned"
+}

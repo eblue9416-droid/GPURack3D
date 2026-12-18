@@ -1,0 +1,11 @@
+{
+  "name": "GB200 NVL72",
+  "type": "type.rack",
+  "architecture": "Blackwell",
+  "configuration": "config.rack",
+  "description": "gb200.info",
+  "color": "eac180",
+  "illustration": 1,
+  "order": 6,
+  "status": "planned"
+}

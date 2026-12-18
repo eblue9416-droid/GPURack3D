@@ -1,0 +1,11 @@
+{
+  "name": "HGX B300",
+  "type": "type.server",
+  "architecture": "Blackwell Ultra",
+  "configuration": "config.node",
+  "description": "b300.info",
+  "color": "86afff",
+  "illustration": 2,
+  "order": 2,
+  "status": "planned"
+}

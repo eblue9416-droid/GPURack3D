@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM VRAM & GPU Memory Calculator (DeepSeek R1, Llama, Qwen · FP16 / FP8 / FP4) — GPURack3D</title>
+  <meta name="description" content="Free interactive LLM VRAM calculator: compute exact GPU memory requirements (weights + KV cache + overhead) for DeepSeek-V3/R1 671B, Llama 70B/405B, Qwen 72B in FP16, FP8, and NVFP4/INT4, plus recommended GPUs and cloud hourly cost." />
+  <meta property="og:title" content="LLM VRAM & GPU Memory Calculator — GPURack3D" />
+  <meta property="og:description" content="Calculate exact VRAM, KV cache, minimum GPUs (RTX 5090, H200, GB200, Rubin NVL8), and cloud GPU hourly cost for any 1B–2000B LLM." />
+  <meta property="og:image" content="https://gpurack3d.com/og-preview.jpg" />
+  <meta property="og:url" content="https://gpurack3d.com/vram" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://gpurack3d.com/vram" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LLM VRAM & GPU Memory Calculator",
+    "url": "https://gpurack3d.com/vram",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Interactive LLM GPU memory calculator estimating model weights, KV cache, activation overhead, and minimum NVIDIA GPU hardware for inference and fine-tuning."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much VRAM is required to run DeepSeek-R1 / V3 (671B) in FP8 vs FP4?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DeepSeek-R1/V3 (671B MoE) requires approximately 671 GB for FP8 model weights (~720–780 GB total with KV cache and runtime overhead, fitting on a single 8×H200 1,128 GB node or 4× Rubin 288 GB GPUs). In 4-bit (FP4/INT4) quantization, weights drop to ~336 GB (~380–420 GB total), fitting comfortably on 2× Rubin GPUs or 4× H200 GPUs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much VRAM does Llama 3.3 70B need for inference?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Llama 3.3 70B requires ~140 GB for FP16 weights (~155–170 GB total with 16K context), ~70 GB in FP8 (~85 GB total, fitting on a single H200 141 GB or 2× H100 80 GB), and ~38–46 GB in 4-bit quantization (fitting on 2× RTX 4090/5090 or 1× A100/H100 80 GB)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does long context (32K–128K) dramatically increase GPU VRAM usage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every token in the active context window stores Key and Value (KV) attention tensors across all transformer layers. At 128K context with high batch sizes, KV cache alone can consume tens to hundreds of gigabytes unless GQA/MLA compression or FP8 KV-cache quantization is enabled."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>{{inline:style.css}}  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">⚡ <span>GPURack3D</span> · AI Infrastructure Tools</a>
+    <nav>
+      <a href="/rubin">🧊 3D Data Center</a>
+      <a href="/calculator">🧮 Cluster Power Calc</a>
+      <a href="/vram" class="active">💾 LLM VRAM Calc</a>
+      <a href="/specs">📊 Rubin vs GB200</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="badge">FREE AI MEMORY SIZING TOOL · INFERENCE & FINE-TUNING</div>
+    <h1>LLM VRAM & GPU Memory Calculator</h1>
+    <p class="sub">Calculate exact GPU memory needed for <b>DeepSeek-R1/V3 671B</b>, <b>Llama 3.3 70B / 405B</b>, <b>Qwen 32B / 72B</b>, or any custom model across <b>FP16, FP8, and NVFP4/INT4</b>—including KV cache, batching, hardware fit, and estimated cloud GPU rental cost.</p>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Model & Precision</h2>
+        <div class="presets">
+          <button class="preset-btn" onclick="setPreset(8, 1, 8192)">8B (FP8)</button>
+          <button class="preset-btn" onclick="setPreset(32, 0.5, 16384)">Qwen 32B (INT4)</button>
+          <button class="preset-btn" onclick="setPreset(70, 1, 16384)">Llama 70B (FP8)</button>
+          <button class="preset-btn" onclick="setPreset(405, 1, 32768)">Llama 405B (FP8)</button>
+          <button class="preset-btn" onclick="setPreset(671, 1, 32768)">DeepSeek-R1 671B</button>
+        </div>
+
+        <div class="field">
+          <label>Model Parameters <b id="lbl-params">70 B</b></label>
+          <input type="range" id="params" min="1" max="1000" step="1" value="70" oninput="calc()" />
+        </div>
+
+        <div class="field">
+          <label>Weight Quantization</label>
+          <select id="quant" onchange="calc()">
+            <option value="2">FP16 / BF16 (2 bytes / param)</option>
+            <option value="1" selected>FP8 / INT8 (1 byte / param)</option>
+            <option value="0.55">NVFP4 / INT4 / Q4_K_M (~0.55 bytes / param)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Workload Mode</label>
+          <select id="mode" onchange="calc()">
+            <option value="infer" selected>Inference (Serving / Local)</option>
+            <option value="lora">QLoRA / LoRA Fine-Tuning</option>
+            <option value="full">Full Fine-Tuning (AdamW + Gradients)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Context Window <b id="lbl-ctx">16,384 tokens</b></label>
+          <input type="range" id="ctx" min="2048" max="131072" step="2048" value="16384" oninput="calc()" />
+        </div>
+
+        <div class="field">
+          <label>Concurrent Batch Size <b id="lbl-batch">4</b></label>
+          <input type="range" id="batch" min="1" max="64" step="1" value="4" oninput="calc()" />
+        </div>
+      </div>
+
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi accent">
+            <div class="k-lbl">Total VRAM Needed</div>
+            <div class="k-val" id="out-total">88.4 GB</div>
+            <div class="k-sub" id="out-mode">Inference Ready</div>
+          </div>
+          <div class="kpi cyan">
+            <div class="k-lbl">Model Weights</div>
+            <div class="k-val" id="out-weights">70.0 GB</div>
+            <div class="k-sub">Static Parameter Footprint</div>
+          </div>
+          <div class="kpi gold">
+            <div class="k-lbl">KV Cache + Overhead</div>
+            <div class="k-val" id="out-kv">18.4 GB</div>
+            <div class="k-sub">Context & CUDA Buffers</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Best Hardware Fit</div>
+            <div class="k-val" id="out-fit" style="font-size:18px;">1× H200 (141GB)</div>
+            <div class="k-sub" id="out-est">Est. Cloud: ~$2.50/hr</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>VRAM Composition & Hardware Fit Matrix</h2>
+          <div class="bar-wrap">
+            <div class="bar-w" id="bar-w" style="width:75%"></div>
+            <div class="bar-kv" id="bar-kv" style="width:15%"></div>
+            <div class="bar-ov" id="bar-ov" style="width:10%"></div>
+          </div>
+          <div class="legend">
+            <span><i class="dot" style="background:#38bdf8"></i>Weights (<b id="lg-w">70 GB</b>)</span>
+            <span><i class="dot" style="background:#f59e0b"></i>KV Cache (<b id="lg-kv">8 GB</b>)</span>
+            <span><i class="dot" style="background:#a855f7"></i>Activations / Optimizer (<b id="lg-ov">10 GB</b>)</span>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>NVIDIA GPU</th><th>VRAM / GPU</th><th>Min GPUs Required</th><th>Total Pool</th><th>Est. Cloud Hourly</th></tr>
+              </thead>
+              <tbody id="hw-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="cloud-grid">
+            <div class="cloud-card">
+              <h3>Rent H100 / H200 / B200 GPUs by the Second</h3>
+              <p>Spin up GPU pods on Runpod with zero CapEx — new users get a <b>$5–$500 bonus credit</b> on their first $10 deposit.</p>
+              <a class="btn-sm" href="https://runpod.io?ref=w2grkfjy" target="_blank" rel="noopener sponsored">Launch on Runpod ($5–$500 Bonus) →</a>
+            </div>
+            <div class="cloud-card">
+              <h3>Explore 1,152-GPU Rubin Hall in 3D</h3>
+              <p>See how 288 GB HBM4 Rubin GPUs are packed into liquid-cooled 8-GPU trays and 800G fabrics.</p>
+              <a class="btn-sm" href="/rubin">▶ Open 3D Data Center</a>
+            </div>
+            <div class="cloud-card">
+              <h3>Planning a Multi-Rack Cluster?</h3>
+              <p>Estimate total MW facility power, 1.5 MW DLC CDUs, and 800G OSFP optics for your cluster.</p>
+              <a class="btn-sm" href="/calculator">🧮 Cluster Power Calculator →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How much VRAM does DeepSeek-R1 / V3 (671B) need?</h3>
+        <p>In native FP8, DeepSeek-R1/V3 (671B MoE) takes ~671 GB for weights and ~740–820 GB total with active KV cache—fitting cleanly on a single <b>8× H200 (1,128 GB)</b> server or <b>3–4× NVIDIA Rubin (288 GB HBM4)</b> GPUs. In 4-bit quantization (Q4/FP4), it fits in ~390–430 GB.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is the memory rule of thumb for LLM inference vs training?</h3>
+        <p>For inference, multiply parameter count (in billions) by bytes per parameter (<b>2</b> for FP16, <b>1</b> for FP8, <b>0.55</b> for INT4/FP4), then add 15–25% for KV cache and CUDA runtime buffers. For full AdamW fine-tuning, plan for ~4× the FP16 weight footprint to hold weights, gradients, and optimizer states.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2026 GPURack3D · Independent AI Infrastructure Visualization & Sizing Tools</div>
+    <div style="margin-top:8px;"><a href="/rubin">3D Data Center</a><a href="/calculator">Cluster Calculator</a><a href="/vram">LLM VRAM Calc</a><a href="/specs">Specs</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></div>
+  </footer>
+
+  <script>{{inline:main.js}}  </script>
+</body>
+</html>

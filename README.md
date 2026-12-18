@@ -4,7 +4,7 @@
 
 Walk through a simulated 1,152-GPU data center in your browser. Inspect compute trays, trace fiber connections and see how power and cooling shape an 18-rack cluster.
 
-[![The cold aisle between two rows of Rubin NVL8 compute racks](aisle.jpg)](https://gpurack3d.com/)
+[![The cold aisle between two rows of Rubin NVL8 compute racks](products/nvidia/dgx-rubin-nvl8/images/aisle.jpg)](https://gpurack3d.com/)
 
 ## Take the tour
 
@@ -12,7 +12,7 @@ Start on the [homepage](https://gpurack3d.com/) and choose **Guided tour**. The 
 
 | [Inspect the compute tray](https://gpurack3d.com/rubin?tour=tray) | [Visit the monitoring wall](https://gpurack3d.com/rubin?tour=wall) |
 | --- | --- |
-| [![Compute trays and front-panel fiber connections](tray.jpg)](https://gpurack3d.com/rubin?tour=tray) | [![Simulated telemetry on the monitoring wall](wall.jpg)](https://gpurack3d.com/rubin?tour=wall) |
+| [![Compute trays and front-panel fiber connections](products/nvidia/dgx-rubin-nvl8/images/tray.jpg)](https://gpurack3d.com/rubin?tour=tray) | [![Simulated telemetry on the monitoring wall](products/nvidia/dgx-rubin-nvl8/images/wall.jpg)](https://gpurack3d.com/rubin?tour=wall) |
 | Follow the cables from the front panel. | Compare simulated power, temperature and GPU utilization. |
 
 The [lab catalog](https://gpurack3d.com/#labs) marks interactive rooms as **Available**. Rubin NVL8 is open for exploration. The other 11 entries preview planned labs.
@@ -42,7 +42,7 @@ Open the [3D room](https://gpurack3d.com/rubin) and press **Enter** to start.
 From the repository root, run the following command with Node.js 20 or later.
 
 ```sh
-node preview.cjs
+node scripts/preview.cjs
 ```
 
 Open the URL printed in the terminal. The 3D room requires WebGL 2 and an internet connection to load Three.js from jsDelivr. Press Ctrl+C to stop the server.
@@ -57,7 +57,23 @@ Install [Gitleaks](https://github.com/gitleaks/gitleaks) 8.30.1 or later. Enable
 
 ```sh
 git config --local core.hooksPath .githooks
-./deploy.sh check
+./scripts/deploy.sh check
 ```
 
 The hooks scan staged changes before a commit and outgoing commit history before a push. Local previews and package checks need no Cloudflare account. Publishing requires an explicit `CLOUDFLARE_PAGES_PROJECT` environment variable. Keep deployment settings and credentials outside this repository.
+
+## Project layout
+
+| Directory | Contents |
+| --- | --- |
+| `products/<vendor>/<model>/` | One product.json per model. Interactive labs also own their page, scene code, images and textures. |
+| `src/pages/` | Homepage, comparison, changelog and informational pages |
+| `src/tools/` | Power and VRAM calculators |
+| `assets/images/` | Shared social preview image |
+| `locales/` | Homepage translations |
+| `public/` | Sitemap and crawler files |
+| `scripts/` | Build, preview, revision and deployment commands |
+| `releases/` | Revision checksums |
+| `dist/` | Generated output, excluded from Git |
+
+To list a planned product, copy a planned model directory, edit its metadata and add the corresponding translations. Run `node scripts/build.cjs` to regenerate the site. Keep the public route and asset filenames stable when moving source files.

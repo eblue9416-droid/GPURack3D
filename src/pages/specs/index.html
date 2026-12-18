@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVIDIA DGX SuperPOD Rubin NVL8 vs GB200 NVL72 vs H200 — Complete Architecture & Cabling Guide</title>
+  <meta name="description" content="Technical reference comparing NVIDIA DGX SuperPOD Rubin NVL8, Blackwell GB200 NVL72, and HGX H200: rack power density, 800G OSFP Quantum-X800 optical cabling, Direct Liquid Cooling (DLC), and Fat-Tree topology." />
+  <link rel="canonical" href="https://gpurack3d.com/specs" />
+  <meta property="og:title" content="DGX Rubin NVL8 vs GB200 NVL72 vs H200 — AI Data Center Architecture Guide" />
+  <meta property="og:description" content="Deep-dive hardware specs, 800G OSFP cabling best practices, and liquid cooling thermal engineering for 1,152-GPU SuperPOD clusters." />
+  <meta property="og:image" content="/og-preview.jpg" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "NVIDIA DGX SuperPOD Rubin NVL8 vs GB200 NVL72 vs H200: Complete Data Center Architecture Guide",
+    "description": "Engineering breakdown of rack-scale AI infrastructure including 800G OSFP optical transceivers, Direct Liquid Cooling (DLC) CDU manifolds, and 480V 3-phase power distribution.",
+    "author": { "@type": "Organization", "name": "DGX SuperPOD 3D Digital Twin Project" },
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15"
+  }
+  </script>
+  <style>{{inline:style.css}}</style></head><body><header><nav><a class=logo href="/">GPURack<b>3D</b></a><div class=links><a href="/" data-cn="首页">Home</a><a href="/#labs" data-cn="3D 机房">3D Labs</a><a href="/#learn" data-cn="实战教程">Tutorials</a><a aria-current="page" class="active" href="/specs" data-cn="硬件对比">Compare</a><a href="/#tools" data-cn="工具箱">Tools</a></div><a class=mono href="/changelog" data-cn="更新日志 ↗">Changelog ↗</a><div class="locale">
+<button id="languageButton" aria-expanded="false" aria-controls="languageList" aria-label="Language">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2.6 12h18.8"/></svg>
+<span id="languageName">English</span>
+<svg class="arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+<div id="languageList" role="group" hidden></div></div></nav></header><main><small data-cn="硬件参考　/　机柜级">HARDWARE　/　RACK SCALE</small>
+<h1 data-cn="GPU 集群硬件对比">Compare GPU systems</h1>
+<p data-cn="按相同的 18 柜规模，对比 Rubin NVL8、GB200 NVL72 和 HGX H200。功率、冷却和 PUE 使用教学场景假设。">Compare Rubin NVL8, GB200 NVL72 and HGX H200 across 18 racks. Power, cooling and PUE are scenario assumptions.</p>
+<div class="actions"><a href="/rubin" data-cn="进入 3D 机房 →">Explore in 3D →</a><a href="/calculator" data-cn="集群功耗与成本">Power &amp; cost</a><a href="/vram" data-cn="显存估算">VRAM estimator</a></div>
+<h2 data-cn="机柜与集群规格">Rack and cluster specifications</h2>
+<p class="scrollnote" style="display:none" data-cn="左右滑动，查看全部机型 →">Swipe to compare all systems →</p><div class="card" tabindex="0"><table>
+        <thead>
+          <tr><th data-cn="指标">Metric</th><th>DGX Rubin NVL8 Pod</th><th>GB200 NVL72</th><th>HGX H200 Cluster</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b data-cn="每柜 GPU">GPUs per Compute Rack</b></td><td data-cn="64（8 个 NVL8 托盘）">64 (8× NVL8 trays)</td><td data-cn="72（18 个计算托盘）">72 (18× compute trays)</td><td data-cn="32（4 台八卡服务器）">32 (4× 8-GPU servers)</td></tr>
+          <tr><td><b data-cn="18 柜规模">18-Rack Pod Scale</b></td><td data-cn="1,152 卡 / 144 节点">1,152 GPUs / 144 Nodes</td><td data-cn="1,296 卡 / 324 节点">1,296 GPUs / 324 Nodes</td><td data-cn="576 卡 / 72 节点">576 GPUs / 72 Nodes</td></tr>
+          <tr><td><b data-cn="单卡显存">HBM Memory per GPU</b></td><td>288 GB HBM4</td><td>192 GB HBM3e</td><td>141 GB HBM3e</td></tr>
+          <tr><td><b data-cn="跨节点网络">Scale-Out Network</b></td><td>Quantum-X800 800G IB (OSFP)</td><td>Quantum-X800 / Spectrum-X</td><td>Quantum-2 400G IB</td></tr>
+          <tr><td><b data-cn="单柜标称 IT 功率">Nominal Rack IT Power</b></td><td data-cn="约 120 kW（三相 480V 母线）">~120 kW (3-Phase 480V Busway)</td><td>~120 kW</td><td>~44 kW</td></tr>
+          <tr><td><b data-cn="主要散热方式">Primary Cooling</b></td><td data-cn="芯片直冷（DLC）">Direct-to-Chip Liquid (DLC)</td><td data-cn="芯片直冷（DLC）">Direct-to-Chip Liquid (DLC)</td><td data-cn="风冷 / 后门换热器">Air / Rear-Door Heat Exchanger</td></tr>
+          <tr><td><b data-cn="目标 PUE">Target Facility PUE</b></td><td>1.07 – 1.10</td><td>1.08 – 1.12</td><td>1.40 – 1.55</td></tr>
+        </tbody>
+      </table></div>
+<div class="en"><h2>2. Front-Panel Port Layout & 800G OSFP Optical Cabling</h2>
+    <p>Each DGX Rubin NVL8 compute tray exposes high-density front-accessible networking and service interfaces designed for cold-aisle hot-swap maintenance:</p>
+    <ul>
+      <li><b>8× 800G OSFP Compute Fabric Ports (OSFP1–OSFP8)</b>: Flat-top silver OSFP transceivers with cyan pull-tabs connecting to overhead Quantum-X800 (Q3400-RD) leaf switches.</li>
+      <li><b>2× Storage Optical Ports</b>: Dedicated high-throughput storage links (orange pull-tabs / yellow fiber) feeding NVMe-oF storage fabrics.</li>
+      <li><b>3× RJ45 Management & BMC Jacks</b>: BlueField BMC, primary chassis BMC, and out-of-band LAN management routed to SN2201 management switches.</li>
+      <li><b>TIA-568 Fiber Bend-Radius Discipline</b>: Every 800G fiber exits straight out of the OSFP strain-relief boot for ~30 mm before sweeping smoothly into vertical Velcro-strapped cable managers, preventing micro-bend optical attenuation.</li>
+    </ul>
+
+    <h2>3. Direct Liquid Cooling (DLC) & Thermal Engineering</h2>
+    <p>Air cooling hits a physical wall around 40–50 kW per rack. At 120 kW+ per rack, Direct Liquid Cooling circulates chilled propylene-glycol/water coolant directly across each GPU cold plate and NVLink switch ASIC:</p>
+    <ul>
+      <li><b>Supply / Return Temperatures</b>: Typical warm-water DLC operates at <b>35–38°C supply</b> and <b>43–45°C return</b>, allowing free cooling (dry coolers) in most climates without energy-hungry mechanical chillers.</li>
+      <li><b>Blind-Mate Quick Disconnects (QDs)</b>: Each compute sled mates cleanly to rear blue (cold supply) and orange (hot return) vertical rack manifolds via drip-free blind-mate QD couplers.</li>
+      <li><b>CDU Redundancy</b>: An 18-rack 2.16 MW SuperPOD pairs with <b>2× 1.5 MW Coolant Distribution Units (CDUs)</b> for a combined nominal capacity of 3 MW. A single 1.5 MW unit cannot cover the full 2.16 MW load.</li>
+    </ul>
+
+    <h2>4. 800G InfiniBand Fat-Tree Topology</h2>
+    <p>Non-blocking all-reduce collectives (NCCL) across 1,152 GPUs rely on a rail-optimized 2-tier Fat-Tree built with <b>NVIDIA Quantum-X800 (Q3400-RD)</b> switches (using finned-top IHS OSFP cages for enhanced airflow) alongside <b>Spectrum-4 SN5600</b> Ethernet storage switches and <b>SN2201</b> out-of-band management switches.</p>
+  </div>
+<div class="cn"><h2>2. 前面板端口与 800G 光纤</h2><p>本场景每个 Rubin 计算托盘有 8 个计算网络端口、2 个存储网络端口和 3 个 RJ45 管理接口。沿线缆追踪到交换机，结合端口标签确认用途。布线时按线缆厂商的最小弯曲半径留出空间。</p>
+<h2>3. 液冷与热设计</h2><p>冷却液通过冷板带走芯片热量，再经回水管流回 CDU。18 柜按每柜 120 kW 估算，IT 负载为 2.16 MW。两台 1.5 MW CDU 合计额定容量 3 MW，单台无法承担全部 2.16 MW 负载。</p>
+<h2>4. 800G InfiniBand 网络</h2><p>场景采用两层 Fat-Tree 结构。计算节点连接叶交换机，叶交换机通过脊交换机跨柜通信。判断有无阻塞时需要核对每层上下行链路的数量和速率。</p></div>
+<p><a href="https://runpod.io?ref=w2grkfjy" target="_blank" rel="noopener sponsored" data-cn="租用云 GPU · Runpod（推广链接）↗">Runpod GPU rental · Sponsored ↗</a></p></main><footer><a href="/">GPURack3D</a><div><a href="/about" data-cn="关于">About</a><a href="/contact" data-cn="联系">Contact</a><a href="/privacy" data-cn="隐私">Privacy</a><a href="/changelog" data-cn="更新日志">Changelog</a></div></footer><script>{{inline:main.js}}</script></body></html>

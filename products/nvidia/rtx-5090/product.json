@@ -1,0 +1,11 @@
+{
+  "name": "GeForce RTX 5090",
+  "type": "type.desktop",
+  "architecture": "Blackwell",
+  "configuration": "config.single",
+  "description": "rtx.info",
+  "color": "a4cf72",
+  "illustration": -1,
+  "order": 10,
+  "status": "planned"
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NVIDIA DGX SuperPOD Rubin NVL8 · First-Person 3D Data Center & NOC Digital Twin</title>
+  <meta name="description" content="Walk inside a photorealistic 3D WebGL NVIDIA DGX SuperPOD (Rubin NVL8 · 1,152 GPUs) data center. Inspect 800G OSFP transceivers, pull out 8xRubin liquid-cooled GPU trays, and operate a 5.6m 4-page live NOC video wall." />
+  <link rel="canonical" href="https://gpurack3d.com/rubin" />
+  <meta property="og:title" content="NVIDIA DGX SuperPOD Rubin NVL8 · Interactive 3D Data Center Digital Twin" />
+  <meta property="og:description" content="Explore 18 Rubin NVL8 racks (1,152 GPUs), pixel-exact 800G OSFP optics, hot-swap liquid-cooled trays, and a 5.6m live NOC digital twin directly in your browser." />
+  <meta property="og:image" content="/og-preview.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NVIDIA DGX SuperPOD Rubin NVL8 3D Data Center Digital Twin",
+    "applicationCategory": "SimulationApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Interactive first-person 3D WebGL digital twin of a 1,152-GPU NVIDIA DGX SuperPOD Rubin NVL8 data center with 800G OSFP optical cabling, hot-swap liquid-cooled GPU trays, and a 4-page NOC monitoring wall."
+  }
+  </script>
+  <style>{{inline:style.css}}</style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Minimal FPS HUD (No cluttered floating panels!) -->
+  <div id="crosshair"></div>
+  <div id="interact-prompt"></div>
+  <div id="fps-hint"></div>
+  <div id="mobile-tour-bar">
+    <button class="m-btn" data-tour="wall">🖥️ 大屏 / NOC</button>
+    <button class="m-btn" data-tour="aisle">🚶 冷通道</button>
+    <button class="m-btn hi" data-tour="tray">🧩 拔出 8×GPU</button>
+    <button class="m-btn" data-tour="exit">🚪 安全出口</button>
+    <a class="m-btn" href="/calculator" style="text-decoration:none;">🧮 算力计算器</a>
+  </div>
+
+  <aside id="routeBox" hidden aria-live="polite"><strong id="routeTitle"></strong><p id="routeText"></p><div><button id="backStop"></button><button id="nextStop"></button><button id="freeStop"></button></div></aside>
+  <script>{{inline:loading.js}}</script>
+  <div id="start-overlay">
+    <div class="start-card"><div class="roomnav"><a id="home3d" href="/#labs">←　GPURack<b>3D</b></a><div class="locale">
+<button id="languageButton" aria-expanded="false" aria-controls="languageList" aria-label="Language">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2.6 12h18.8"/></svg>
+<span id="languageName">English</span>
+<svg class="arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+<div id="languageList" role="group" hidden></div></div></div>
+<div class="tag" data-cn="POD–01　/　模拟机房">POD–01　/　SIMULATION</div>
+<h1 id="s-title">DGX Rubin NVL8</h1>
+      <div class="sub" id="s-sub">18× DGX RUBIN NVL8 机柜 (1,152 卡) · 第一人称自由漫游 + 3D 监控大屏工作站</div>
+      <div id="loading3d" data-cn="正在载入 3D 场景…">Loading 3D scene…</div><button id="guided" disabled>新手导览 · 3 站</button><div class="controls-grid" id="s-grid"></div>
+      <button id="btn-enter">▶ 进入第一人称机房漫游</button>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button id="btn-enter-fs" style="flex:1;padding:9px 10px;border-radius:10px;border:1px solid rgba(56,189,248,0.45);background:rgba(15,23,42,0.75);color:#38bdf8;font-size:12px;font-weight:600;cursor:pointer;">⛶ 全屏锁定 (双屏推荐)</button>
+        <button id="btn-enter-drag" style="flex:1;padding:9px 10px;border-radius:10px;border:1px solid rgba(212,184,130,0.45);background:rgba(15,23,42,0.75);color:#d4b882;font-size:12px;font-weight:600;cursor:pointer;">🖱️ 拖拽视角 (防旋转)</button>
+      </div>
+      <div class="site-links">
+        <a href="/calculator">🧮 GPU 功耗与成本计算器</a>
+        <a href="/vram">💾 LLM 显存计算器</a>
+        <a href="/specs">📊 Rubin vs GB200</a>
+        <a href="/changelog">📝 更新日志</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authentic Ubuntu 24.04.2 LTS Desktop (Separate from the 5.6m Video Wall!) -->
+  <div id="noc-os-modal">
+    <div class="ub-topbar">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span>Activities</span>
+        <span id="os-title" style="color:#d4d4d8;font-weight:500;">Ubuntu 24.04.2 LTS · dgx-noc-pod01</span>
+      </div>
+      <div id="ub-clock">Dec 16 12:30</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:11px;color:#94a3b8;">eth0: 10.240.0.10 · 🔊</span>
+        <button class="os-close" id="btn-leave-pc">离开电脑 (ESC)</button>
+      </div>
+    </div>
+    <div class="ub-shell">
+      <!-- Ubuntu Left Dock: Monitoring App, Firefox Browser, Terminal -->
+      <div class="ub-dock">
+        <button class="ub-app-btn active" data-app="monitor" title="Grafana / DCGM 集群监控软件">📊</button>
+        <button class="ub-app-btn" data-app="browser" title="Firefox 浏览器 (访问站内页面)">🦊</button>
+        <button class="ub-app-btn" data-app="terminal" title="Ubuntu 24.04 终端 (bash)">💻</button>
+      </div>
+      <div class="ub-workspace">
+        <!-- APP 1: Real Grafana / DCGM Monitoring Software -->
+        <div class="ub-window active" id="ub-win-monitor">
+          <div class="ub-winbar">
+            <span>📊 Grafana · NVIDIA DCGM Exporter — POD-01 (1,152× Rubin)</span>
+            <div class="ub-dots"><span class="ub-dot"></span><span class="ub-dot"></span><span class="ub-dot close" onclick="document.getElementById('btn-leave-pc').click()"></span></div>
+          </div>
+          <div class="mon-grid">
+            <div class="os-card">
+              <h3 id="os-h-tele">Cluster Live Telemetry (Prometheus / DCGM)</h3>
+              <div class="os-kv"><span id="os-l-gpu">Active GPUs</span><span style="color:#d4b882;">1,152 × NVIDIA Rubin (288GB HBM4)</span></div>
+              <div class="os-kv"><span id="os-l-fp4">Peak Compute</span><span>57.6 ExaFLOPS NVFP4</span></div>
+              <div class="os-kv"><span id="os-l-pwr">Facility Power</span><span id="os-power">2.16 MW</span></div>
+              <div class="os-kv"><span id="os-l-dlc">DLC Supply / Return</span><span id="os-cool" style="color:#4ade80;">35.8°C / 43.2°C</span></div>
+              <div class="os-kv"><span id="os-l-hlth">Node Health</span><span id="os-health" style="color:#4ade80;">18 / 18 ONLINE</span></div>
+              <div class="os-kv"><span>Slurm Active Jobs</span><span style="color:#38bdf8;">4 Running (1,152 GPUs Allocated)</span></div>
+            </div>
+            <div class="os-card">
+              <h3 id="os-h-map">18-Rack Health Matrix (Click to Inspect / Toggle UID)</h3>
+              <div class="rack-map" id="os-rack-map"></div>
+              <div id="os-rd-title" style="margin-top:10px;padding:8px 10px;border-radius:6px;background:#0d1017;border:1px solid rgba(56,189,248,0.25);font-family:monospace;font-size:12px;color:#d4b882;">DGX-R05 · 64× Rubin · 118 kW · 35.8°C/43.2°C</div>
+            </div>
+            <div class="os-card" style="grid-column:span 2;">
+              <h3>Live Syslog &amp; Facility Telemetry Stream (/var/log/dcgm-noc.log)</h3>
+              <div id="mon-log-box" style="font-family:ui-monospace,monospace;font-size:12px;line-height:1.55;color:#cbd5e1;max-height:185px;overflow-y:auto;background:#0b0d12;padding:10px 12px;border-radius:6px;white-space:pre-wrap;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- APP 2: Real Ubuntu Firefox Browser (Jump to all your site pages!) -->
+        <div class="ub-window" id="ub-win-browser">
+          <div class="ub-winbar">
+            <span>🦊 Mozilla Firefox — Ubuntu 24.04 LTS</span>
+            <div class="ub-dots"><span class="ub-dot"></span><span class="ub-dot"></span><span class="ub-dot close" onclick="document.getElementById('btn-leave-pc').click()"></span></div>
+          </div>
+          <div class="ff-toolbar">
+            <input class="ff-url" id="ff-url-bar" type="text" value="https://gpurack3d.com/calculator" readonly />
+            <a id="ff-open-ext" href="/calculator" target="_blank" class="ff-bm" style="background:#e95420;border-color:#e95420;color:#fff;">新标签打开 ↗</a>
+          </div>
+          <div class="ff-bookmarks">
+            <button class="ff-bm active" data-ff="/calculator" data-label="https://gpurack3d.com/calculator">🧮 AI 集群功耗计算器</button>
+            <button class="ff-bm" data-ff="/vram" data-label="https://gpurack3d.com/vram">💾 LLM 显存计算器</button>
+            <button class="ff-bm" data-ff="/specs" data-label="https://gpurack3d.com/specs">📊 Rubin vs GB200 指南</button>
+            <button class="ff-bm" data-ff="/changelog" data-label="https://gpurack3d.com/changelog">📝 修订说明</button>
+            <button class="ff-bm" data-ff="/about" data-label="https://gpurack3d.com/about">ℹ️ About</button>
+            <a class="ff-bm" href="https://runpod.io?ref=w2grkfjy" target="_blank" rel="noopener sponsored" style="border-color:#76b900;color:#bef264;">⚡ Runpod 云端 GPU ($5–$500 Bonus) ↗</a>
+          </div>
+          <iframe id="ff-frame" src="/calculator" style="flex:1;border:none;background:#080d18;"></iframe>
+        </div>
+
+        <!-- APP 3: Real Ubuntu 24.04 Bash Terminal -->
+        <div class="ub-window" id="ub-win-terminal">
+          <div class="ub-winbar" style="background:#241220;">
+            <span>💻 ubuntu@dgx-noc-pod01: ~ (GNOME Terminal)</span>
+            <div class="ub-dots"><span class="ub-dot"></span><span class="ub-dot"></span><span class="ub-dot close" onclick="document.getElementById('btn-leave-pc').click()"></span></div>
+          </div>
+          <div class="os-chips">
+            <span class="chip" data-cmd="neofetch">neofetch</span>
+            <span class="chip" data-cmd="lsb_release -a">lsb_release -a</span>
+            <span class="chip" data-cmd="squeue">squeue</span>
+            <span class="chip" data-cmd="dcgmi dmon">dcgmi dmon</span>
+            <span class="chip" data-cmd="nccl-test">nccl-test</span>
+            <span class="chip" data-cmd="nvidia-smi 05">nvidia-smi 05</span>
+            <span class="chip" data-cmd="ibstat">ibstat</span>
+            <span class="chip" data-cmd="cdu status">cdu status</span>
+            <span class="chip" data-cmd="pdu status">pdu status</span>
+            <span class="chip" data-cmd="help">help</span>
+          </div>
+          <div id="term-body"></div>
+          <div class="os-input-row" style="background:#261322;border-top-color:rgba(233,84,32,0.35);">
+            <span style="color:#8ae234;font-weight:700;">ubuntu@dgx-noc-pod01</span><span style="color:#cbd5e1;">:</span><span style="color:#729fcf;font-weight:700;">~</span><span style="color:#cbd5e1;">$</span>
+            <input id="term-input" type="text" placeholder="Ubuntu 24.04 LTS · neofetch / squeue / dcgmi dmon / nccl-test / nvidia-smi / help" autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">{{inline:scene.mjs}}  </script>
+<script>{{inline:language.js}}</script></body>
+</html>

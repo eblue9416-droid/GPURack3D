@@ -1,0 +1,25 @@
+{
+  "name": "DGX Rubin NVL8",
+  "type": "type.cluster",
+  "architecture": "Rubin",
+  "configuration": "config.lab",
+  "description": "rubin.info",
+  "color": "62e8d2",
+  "illustration": 3,
+  "order": 1,
+  "status": "available",
+  "route": "rubin",
+  "images": [
+    "aisle.jpg",
+    "tray.jpg",
+    "wall.jpg"
+  ],
+  "textures": [
+    "cdu_front.jpg",
+    "real_nvl8_front.jpg",
+    "real_power110kw.jpg",
+    "real_q3400.jpg",
+    "real_sn2201.jpg",
+    "real_sn5600.jpg"
+  ]
+}

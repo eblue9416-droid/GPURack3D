@@ -1,0 +1,11 @@
+{
+  "name": "atlas",
+  "type": "type.server",
+  "architecture": "ascend",
+  "configuration": "config.ai",
+  "description": "atlas.info",
+  "color": "e8a879",
+  "illustration": 2,
+  "order": 12,
+  "status": "planned"
+}
