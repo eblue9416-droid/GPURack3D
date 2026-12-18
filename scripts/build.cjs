@@ -38,8 +38,8 @@ const catalog=products.map(({dir,images,textures,...product})=>product)
 const encode=value=>JSON.stringify(value).replaceAll('<','\\u003c')
 function page(name,dir){
  const html=fs.readFileSync(dir+'/index.html','utf8')
- const result=html.replace(/\{\{inline:([a-z]+\.(?:m?js|css))\}\}/g,(_,file)=>
-  fs.readFileSync(dir+'/'+file,'utf8')
+ const result=html.replace(/\{\{inline:((?:shared\/models\/)?[a-z]+\.(?:m?js|css))\}\}/g,(_,file)=>
+  fs.readFileSync((file.startsWith('shared/')?'src':dir)+'/'+file,'utf8')
     .replace('/*{{locales}}*/{}',()=>encode(packs))
     .replace('/*{{products}}*/[]',()=>encode(catalog)))
  if(result.includes('{{inline:'))throw Error('Missing asset in '+dir)

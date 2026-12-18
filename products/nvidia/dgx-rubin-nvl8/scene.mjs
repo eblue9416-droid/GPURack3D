@@ -1688,8 +1688,6 @@
       const matDeskTrim = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.28, metalness: 0.82 });
       const matDeskLeg = new THREE.MeshStandardMaterial({ color: 0x2a313e, roughness: 0.38, metalness: 0.72 });
       const matDeskMat = new THREE.MeshStandardMaterial({ color: 0x0f131b, roughness: 0.88, metalness: 0.04 });
-      const matFabric = new THREE.MeshStandardMaterial({ color: 0x1a1f29, roughness: 0.86, metalness: 0.06 });
-      const matMeshBack = new THREE.MeshStandardMaterial({ color: 0x262d3b, roughness: 0.78, metalness: 0.12 });
       const matChrome = new THREE.MeshStandardMaterial({ color: 0xdbe4ee, roughness: 0.20, metalness: 0.90 });
 
       // Grounding soft contact shadows under desk & chair
@@ -1813,72 +1811,11 @@
       const pcLed = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.008, 0.024), new THREE.MeshBasicMaterial({ color: 0x22c55e })); pcLed.position.set(13.582, 0.42, -0.82);
       nocGroup.add(kb, mouseObj, mug, mugCoffee, pcTower, pcTrim, pcLed);
 
-      // 3. Realistic Herman-Miller-Style Ergonomic Mesh Chair (5-Star Swivel Base + Casters + Contoured Seat + Curved Mesh Back + 4D Armrests + Headrest!)
-      const chair = new THREE.Group();
-      chair.position.set(12.82, 0, 0.68);
-      chair.rotation.y = -0.35; // naturally angled slightly aside so player walks right up to desk
-
-      // Circular contact shadow under chair
-      const chairSh = new THREE.Mesh(new THREE.CircleGeometry(0.40, 20), new THREE.MeshBasicMaterial({ color: 0x050810, transparent: true, opacity: 0.30, depthWrite: false }));
-      chairSh.rotation.x = -Math.PI / 2; chairSh.position.y = 0.006; chair.add(chairSh);
-
-      // 5-Star Polished Aluminum Base + 5 Dual-Wheel Casters
-      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.052, 0.07, 14), matChrome);
-      hub.position.y = 0.11; chair.add(hub);
-      for (let i = 0; i < 5; i++) {
-        const ang = (i / 5) * Math.PI * 2;
-        const armGrp = new THREE.Group(); armGrp.rotation.y = ang;
-        const legArm = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.026, 0.032), matChrome);
-        legArm.position.set(0.16, 0.095, 0); legArm.rotation.z = -0.10;
-        const casterStem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.045, 8), matCabinet);
-        casterStem.position.set(0.30, 0.055, 0);
-        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.042, 12), matCabinet);
-        wheel.rotation.x = Math.PI / 2; wheel.position.set(0.30, 0.028, 0);
-        armGrp.add(legArm, casterStem, wheel);
-        chair.add(armGrp);
-      }
-
-      // Pneumatic Gas Cylinder + Under-Seat Tilt Mechanism Box
-      const gasLift = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.028, 0.33, 14), matCabinet);
-      gasLift.position.y = 0.27;
-      const tiltMech = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.065, 0.18), matDeskLeg);
-      tiltMech.position.set(0, 0.435, 0);
-      chair.add(gasLift, tiltMech);
-
-      // Contoured Seat Cushion with Waterfall Front Edge
-      const seatMain = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.058, 0.48), matFabric);
-      seatMain.position.set(0.01, 0.485, 0);
-      const seatFront = new THREE.Mesh(new THREE.CylinderGeometry(0.029, 0.029, 0.48, 12), matFabric);
-      seatFront.rotation.x = Math.PI / 2; seatFront.position.set(0.24, 0.485, 0);
-      const seatPan = new THREE.Mesh(new THREE.BoxGeometry(0.47, 0.022, 0.49), matDeskLeg);
-      seatPan.position.set(0.0, 0.452, 0);
-      chair.add(seatMain, seatFront, seatPan);
-
-      // Curved Ergonomic Spine + Mesh Backrest Frame + Breathable Mesh Panel + Lumbar Bar + Headrest
-      const spine = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.56, 0.065), matChrome);
-      spine.position.set(-0.26, 0.72, 0); spine.rotation.z = 0.16;
-      const backFrame = new THREE.Group();
-      backFrame.position.set(-0.24, 0.80, 0); backFrame.rotation.z = 0.14;
-      const bfL = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.54, 0.032), matDeskLeg); bfL.position.set(0, 0, -0.22);
-      const bfR = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.54, 0.032), matDeskLeg); bfR.position.set(0, 0,  0.22);
-      const bfT = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.032, 0.47), matDeskLeg); bfT.position.set(0,  0.26, 0);
-      const bfB = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.032, 0.47), matDeskLeg); bfB.position.set(0, -0.26, 0);
-      const meshPanel = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.50, 0.42), matMeshBack);
-      const lumbar = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.08, 0.40), matDeskLeg); lumbar.position.set(-0.015, -0.10, 0);
-      const headPost = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.12, 0.055), matChrome); headPost.position.set(-0.01, 0.31, 0);
-      const headRest = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.11, 0.28), matFabric); headRest.position.set(0.015, 0.37, 0); headRest.rotation.z = -0.15;
-      backFrame.add(bfL, bfR, bfT, bfB, meshPanel, lumbar, headPost, headRest);
-      chair.add(spine, backFrame);
-
-      // Pair of 4D Adjustable T-Armrests (chrome L-supports + matte padded tops)
-      for (const az of [-0.27, 0.27]) {
-        const aUnder = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.024, 0.10), matChrome); aUnder.position.set(-0.02, 0.45, az * 0.82);
-        const aPost = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.22, 0.028), matChrome); aPost.position.set(-0.02, 0.56, az);
-        const aPad = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.028, 0.075), matFabric); aPad.position.set(0.03, 0.675, az);
-        chair.add(aUnder, aPost, aPad);
-      }
+      const {root:chair,swivel}=createErgonomicChair(THREE,{
+        position:[12.82,0,0.68],yaw:-Math.PI/2+0.35
+      });
       nocGroup.add(chair);
-      state.chairGroup = chair;
+      state.chairGroup=swivel;
       const chairHit = new THREE.Mesh(new THREE.BoxGeometry(0.75, 1.25, 0.75), new THREE.MeshBasicMaterial({ visible: false }));
       chairHit.position.set(0, 0.65, 0); chairHit.userData = { interactType: 'chair' };
       chair.add(chairHit); interactiveObjects.push(chairHit);

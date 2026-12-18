@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-if [[ "${1:-local}" != local ]]; then node scripts/revision.cjs; fi
+if [[ "${1:-local}" != local ]]; then node scripts/revision.cjs "$1"; fi
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 node scripts/build.cjs "$stage"

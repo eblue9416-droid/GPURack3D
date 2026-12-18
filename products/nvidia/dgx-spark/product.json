@@ -6,6 +6,8 @@
   "description": "spark.info",
   "color": "e7b974",
   "illustration": 0,
-  "order": 9,
-  "status": "planned"
+  "order": 2,
+  "status": "available",
+  "route": "spark",
+  "images": ["spark.jpg"]
 }

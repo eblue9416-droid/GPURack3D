@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>DGX Spark · GPURack3D</title>
+<link rel=canonical href="https://gpurack3d.com/spark">
+<style>{{inline:style.css}}
+{{inline:browser.css}}</style>
+<body class="immersive"><div id="start-overlay">
+    <div class="start-card"><div class="roomnav"><a id="home3d" href="/#labs">←　GPURack<b>3D</b></a><div class="locale">
+<button id="languageButton" aria-expanded="false" aria-controls="languageList" aria-label="Language">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2.6 12h18.8"/></svg>
+<span id="languageName">English</span>
+<svg class="arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+<div id="languageList" role="group" hidden></div></div></div>
+<div class="tag" data-cn="LAB–02　/　模拟办公室">LAB–02　/　SIMULATION</div>
+<h1 id="s-title">DGX Spark</h1>
+<div class="sub" id="s-sub" data-cn="1–8 台 DGX Spark · 办公室漫游、设备拆装与组网配置">1–8 DGX Sparks · Walk the office, inspect hardware and configure the cluster.</div>
+<div id="loading3d" data-cn="正在载入 3D 场景…">Loading 3D scene…</div>
+<button id="guided" disabled data-cn="新手导览 · 3 站">Guided tour · 3 stops</button>
+<div class="controls-grid" id="s-grid"></div>
+<button id="btn-enter" disabled data-cn="自由漫游　·　Enter ↵">Explore freely　·　Enter ↵</button>
+<div class="options"><button id="btn-enter-fs" disabled data-cn="全屏漫游">Full screen</button><button id="btn-enter-drag" disabled data-cn="拖拽视角">Drag to look</button></div>
+<div class="site-links"><a href="/calculator" data-cn="功耗计算器">Power calculator</a><a href="/vram" data-cn="显存计算器">LLM memory</a><a href="/specs" data-cn="规格对比">Compare</a><a href="/changelog" data-cn="更新日志">Changelog</a></div>
+</div></div>
+<div id="routeBox" hidden><strong id="routeTitle"></strong><p id="routeText"></p><div><button id="prev" data-cn="上一步">Back</button><button id="next">Next</button><button id="skip" data-cn="自由漫游">Explore freely</button></div></div>
+<header><a href="/#labs">GPURack<b>3D</b></a><span>/</span> DGX Spark <a href="/#labs" id=back></a></header>
+<main><section>
+<div id=stage><div id=aim hidden></div><div id=crosshair hidden></div><div id=tip hidden></div><div id=error hidden>3D unavailable · Check WebGL 2 and cdn.jsdelivr.net</div></div>
+<div class=panel><strong id=nodes></strong><div id=counts></div><div id=modes></div><div id=layers><label><input type=checkbox checked id=power><span id=pw></span></label><label><input type=checkbox checked id=lan><span id=mgmt></span></label><label><input type=checkbox checked id=fabric>200 GbE</label></div><div class=devices><button id=pick></button><button id=psu>240 W</button><button id=nvs>SN3700</button><button id=net>XS716T</button></div></div>
+<div id=pad><button data-key=KeyW>↑</button><button data-key=KeyA>←</button><button data-key=KeyS>↓</button><button data-key=KeyD>→</button></div>
+<div id=seat hidden><span id=lookHelp></span><button id=read></button><button id=centerView>◎</button><button id=stand></button></div>
+<div id=exam hidden><strong id=device></strong><button id=front data-pose=front></button><button id=backio data-pose=back></button><button id=topside data-pose=top></button><button id=underside data-pose=base></button><button id=cover></button><button id=put></button><div id=part></div></div>
+<div id=views><button id=pause>☰</button><button id=room></button><button id=iso></button><button id=rear></button><button id=reset>↺</button><button id=pc></button></div>
+<div id=hint></div></section>
+<aside>
+<small id=network></small><h2 id=title></h2><div id=stats></div>
+<details><summary id=wiring></summary><div id=map></div><p id=hardware></p></details>
+<hr><small id=infer></small>
+<label id=ml for=model></label><select id=model></select>
+<div class=pair><label><span id=pl></span><select id=bits><option value=16>BF16</option><option value=8>INT8</option><option value=4 selected>INT4</option></select></label>
+<label><span id=cl></span><select id=ctx><option>2048</option><option selected>8192</option><option>16384</option><option>32768</option></select></label></div>
+<label><span id=batch></span> <b id=num></b><input type=range id=seq min=1 max=16 value=1></label>
+<div id=result aria-live=polite></div>
+<details><summary id=method></summary><p id=notes></p></details>
+<footer><a href="https://docs.nvidia.com/dgx/dgx-spark/hardware.html">GB10 ↗</a>　<a href="https://build.nvidia.com/spark/connect-multiple-sparks/cable-devices">NVIDIA Playbook ↗</a>　<a id=card>Model ↗</a></footer>
+</aside></main>
+<script type=importmap>{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<dialog id=whiteboard><form id=editboard><h2 id=boardtitle></h2><textarea maxlength="140" rows=7 id=note></textarea><div><button id=cancelnote type=button></button> <button id=savenote></button></div></form></dialog>
+<dialog id=browser aria-label="Firefox">
+<div class=firebar><span class=fox>◉</span><div id=pages></div><button id=newtab>＋</button><button id=mini>−</button><button id=maximize>□</button><button id=close>×</button></div>
+<form id=toolbar><button type=button id=prevpage>←</button><button type=button id=nextpage>→</button><button type=button id=refresh>↻</button><button type=button id=startpage>⌂</button><input id=address autocomplete=off spellcheck=false><button type=submit>→</button></form>
+<div id=viewport><div class=sitehead><button id=brand>GPURack<b>3D</b>　/　DGX Spark</button><small id=sim></small></div>
+<div class=reading><nav id=tabs></nav><div id=paper><article id=lesson></article><a id=official target=_blank rel=noopener></a><div id=more></div></div></div></div>
+</dialog>
+<script>{{inline:language.js}}</script><script type=module>{{inline:desktop.js}}
+{{inline:motion.js}}
+{{inline:entry.js}}
+{{inline:hardware.js}}
+{{inline:office.js}}
+{{inline:studio.js}}
+{{inline:inspect.js}}
+{{inline:shared/models/chair.js}}
+{{inline:cables.js}}
+{{inline:room.js}}
+{{inline:main.js}}
+{{inline:guide.js}}</script></html>

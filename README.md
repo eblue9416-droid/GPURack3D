@@ -15,7 +15,13 @@ Start on the [homepage](https://gpurack3d.com/) and choose **Guided tour**. The 
 | [![Compute trays and front-panel fiber connections](products/nvidia/dgx-rubin-nvl8/images/tray.jpg)](https://gpurack3d.com/rubin?tour=tray) | [![Simulated telemetry on the monitoring wall](products/nvidia/dgx-rubin-nvl8/images/wall.jpg)](https://gpurack3d.com/rubin?tour=wall) |
 | Follow the cables from the front panel. | Compare simulated power, temperature and GPU utilization. |
 
-The [lab catalog](https://gpurack3d.com/#labs) marks interactive rooms as **Available**. Rubin NVL8 is open for exploration. The other 11 entries preview planned labs.
+The [lab catalog](https://gpurack3d.com/#labs) marks interactive rooms as **Available**. Explore Rubin NVL8 and DGX Spark now. The other ten entries preview planned labs.
+
+## [Visit the DGX Spark office](https://gpurack3d.com/spark)
+
+[![Eight Spark systems and a management workstation in the 3D office](products/nvidia/dgx-spark/images/spark.jpg)](https://gpurack3d.com/spark)
+
+Press **Enter** to walk around. Aim at a device and press **E** to inspect it, or sit down at the Ubuntu workstation to read the setup guides. Press **V** to configure 1–8 nodes, trace the cables and estimate inference memory. The models, cable routes and cluster status are educational simulations.
 
 ## Explore freely
 

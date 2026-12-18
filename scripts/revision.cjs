@@ -3,6 +3,13 @@ process.chdir(require('node:path').resolve(__dirname,'..'))
 const log=fs.readFileSync('src/pages/changelog/index.html','utf8')
 const entry=log.match(/<article class="release" data-version="([0-9]+\.[0-9]+\.[0-9]+)">[\s\S]*?<\/article>/)
 if(!entry||!entry[0].includes('<li')||!entry[0].match(/\d{4}-\d\d-\d\d/))throw Error('请先添加更新日志条目')
+const draft=log.match(/<article class="release" data-version="Unreleased">[\s\S]*?<\/article>/)
+if(draft){
+ if(!draft[0].includes('<li')||draft.index>entry.index)throw Error('Keep the Unreleased notes above numbered releases.')
+ if(!['check','record'].includes(process.argv[2]))throw Error('Unreleased changes must be finalized before deployment.')
+ console.log('Changelog OK: Unreleased. No version recorded.')
+ process.exit(0)
+}
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex')
 const files=['README.md','AGENTS.md','.gitignore']
 function collect(dir){

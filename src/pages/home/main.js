@@ -31,7 +31,7 @@ const $=id=>document.getElementById(id)
 const types=['type.all',...new Set(labs.map(a=>a.type))]
 let chosen=0
 for(const a of new Set(labs.map(a=>a.architecture)))$('arch').add(new Option(a,a))
-function thumb(a){return '<div class="pic '+(a.route==='rubin'?'live':'')+'" style="--glow:#'+a.color+'40">'+(a.route==='rubin'?'':art(a.illustration,a.color))+'<div class=status>'+(a.route?'<b>'+tr('status.live')+'</b>':''+tr('status.planned')+'')+'</div></div>'}
+function thumb(a){return '<div class="pic '+(a.route==='rubin'?'live':a.route==='spark'?'spark':'')+'" style="--glow:#'+a.color+'40">'+(a.route?'':art(a.illustration,a.color))+'<div class=status>'+(a.route?'<b>'+tr('status.live')+'</b>':''+tr('status.planned')+'')+'</div></div>'}
 function show(){
 const hits=labs.filter(a=>(!chosen||types[chosen]===a.type)&&(!$('arch').value||$('arch').value===a.architecture)&&(!$('ready').checked||a.route)&&Object.values(packs).flatMap(p=>[a.name,a.type,a.architecture,a.configuration].map(x=>p.strings[x]??x)).join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()))
 $('count').textContent=hits.length+' / '+labs.length

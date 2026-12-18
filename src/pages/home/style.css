@@ -26,3 +26,5 @@ nav{min-height:76px;height:auto;padding:12px 0}
 @media(max-width:1000px){nav .mono{display:none}.links{gap:16px}}
 @media(max-width:780px){nav .links{order:3;width:100%;justify-content:space-between;gap:6px;font-size:13px}.copy{width:100%}.route button{overflow-wrap:anywhere}}
 @media(max-width:480px){.stats{gap:12px}.stats span{font-size:12px}.copy .primary,.copy .btn{font-size:13px;padding:10px}.copy .primary{margin-right:5px}.menu{flex-wrap:wrap}.route button{font-size:11px}dialog .primary{padding:10px;font-size:14px}}
+
+.pic.spark{background:url(/spark.jpg) center 70%/cover}

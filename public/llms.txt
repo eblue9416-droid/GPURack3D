@@ -1,6 +1,7 @@
 # GPURack3D
 - [Scene catalog and illustrated tour](https://gpurack3d.com/)
 - [Rubin NVL8 educational 3D simulation](https://gpurack3d.com/rubin)
+- [DGX Spark office, topology and inference planning for 1–8 nodes](https://gpurack3d.com/spark)
 - [Cluster power and cost estimator](https://gpurack3d.com/calculator)
 - [Memory estimator](https://gpurack3d.com/vram)
 - [Architecture comparison](https://gpurack3d.com/specs)
